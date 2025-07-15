@@ -23,6 +23,118 @@ async function fetchWebsiteHTML(url: string): Promise<string> {
   }
 }
 
+function detectTechnologies(html: string, url: string): SeoAnalysisResponse['technologies'] {
+  const $ = cheerio.load(html);
+  const technologies: SeoAnalysisResponse['technologies'] = [];
+  
+  // Check for frameworks and libraries
+  const scriptSrcs = $('script[src]').map((_, el) => $(el).attr('src')).get();
+  const scriptContents = $('script').map((_, el) => $(el).html()).get().join(' ');
+  const htmlContent = html.toLowerCase();
+  
+  // React detection
+  if (scriptContents.includes('React') || scriptContents.includes('react') || 
+      scriptSrcs.some(src => src?.includes('react')) ||
+      htmlContent.includes('__react') || htmlContent.includes('_reactroot')) {
+    technologies.push({ name: 'React', category: 'Frontend Framework', confidence: 'high' });
+  }
+  
+  // Vue.js detection
+  if (scriptContents.includes('Vue') || scriptSrcs.some(src => src?.includes('vue')) ||
+      htmlContent.includes('v-') || $('[v-]').length > 0) {
+    technologies.push({ name: 'Vue.js', category: 'Frontend Framework', confidence: 'high' });
+  }
+  
+  // Angular detection
+  if (scriptContents.includes('Angular') || scriptSrcs.some(src => src?.includes('angular')) ||
+      htmlContent.includes('ng-') || $('[ng-]').length > 0) {
+    technologies.push({ name: 'Angular', category: 'Frontend Framework', confidence: 'high' });
+  }
+  
+  // Next.js detection
+  if (scriptContents.includes('__NEXT_DATA__') || scriptContents.includes('next.js') ||
+      scriptSrcs.some(src => src?.includes('_next/')) || htmlContent.includes('__next')) {
+    technologies.push({ name: 'Next.js', category: 'Frontend Framework', confidence: 'high' });
+  }
+  
+  // Shopify detection
+  if (htmlContent.includes('shopify') || htmlContent.includes('cdn.shopify.com') ||
+      scriptSrcs.some(src => src?.includes('shopify')) || 
+      $('meta[name="shopify-checkout-api-token"]').length > 0) {
+    technologies.push({ name: 'Shopify', category: 'E-commerce Platform', confidence: 'high' });
+  }
+  
+  // WordPress detection
+  if (htmlContent.includes('wp-content') || htmlContent.includes('wordpress') ||
+      scriptSrcs.some(src => src?.includes('wp-')) || 
+      $('meta[name="generator"]').attr('content')?.includes('WordPress')) {
+    technologies.push({ name: 'WordPress', category: 'CMS', confidence: 'high' });
+  }
+  
+  // Wix detection
+  if (htmlContent.includes('wix.com') || htmlContent.includes('wixstatic.com') ||
+      scriptSrcs.some(src => src?.includes('wix')) || url.includes('wixsite.com')) {
+    technologies.push({ name: 'Wix', category: 'Website Builder', confidence: 'high' });
+  }
+  
+  // Squarespace detection
+  if (htmlContent.includes('squarespace') || htmlContent.includes('squarespace.com') ||
+      scriptSrcs.some(src => src?.includes('squarespace')) || 
+      url.includes('squarespace.com')) {
+    technologies.push({ name: 'Squarespace', category: 'Website Builder', confidence: 'high' });
+  }
+  
+  // Webflow detection
+  if (htmlContent.includes('webflow') || scriptSrcs.some(src => src?.includes('webflow')) ||
+      url.includes('webflow.io')) {
+    technologies.push({ name: 'Webflow', category: 'Website Builder', confidence: 'high' });
+  }
+  
+  // Vercel detection
+  if (url.includes('vercel.app') || htmlContent.includes('vercel') ||
+      scriptSrcs.some(src => src?.includes('vercel'))) {
+    technologies.push({ name: 'Vercel', category: 'Hosting Platform', confidence: 'high' });
+  }
+  
+  // Netlify detection
+  if (url.includes('netlify.app') || htmlContent.includes('netlify') ||
+      scriptSrcs.some(src => src?.includes('netlify'))) {
+    technologies.push({ name: 'Netlify', category: 'Hosting Platform', confidence: 'high' });
+  }
+  
+  // jQuery detection
+  if (scriptContents.includes('jQuery') || scriptContents.includes('jquery') ||
+      scriptSrcs.some(src => src?.includes('jquery'))) {
+    technologies.push({ name: 'jQuery', category: 'JavaScript Library', confidence: 'high' });
+  }
+  
+  // Bootstrap detection
+  if (htmlContent.includes('bootstrap') || scriptSrcs.some(src => src?.includes('bootstrap')) ||
+      $('link[href*="bootstrap"]').length > 0) {
+    technologies.push({ name: 'Bootstrap', category: 'CSS Framework', confidence: 'high' });
+  }
+  
+  // Tailwind CSS detection
+  if (htmlContent.includes('tailwind') || scriptSrcs.some(src => src?.includes('tailwind')) ||
+      $('link[href*="tailwind"]').length > 0 || 
+      $('[class*="text-"]').length > 5) { // Common Tailwind pattern
+    technologies.push({ name: 'Tailwind CSS', category: 'CSS Framework', confidence: 'medium' });
+  }
+  
+  // Google Analytics detection
+  if (htmlContent.includes('google-analytics') || htmlContent.includes('gtag') ||
+      scriptSrcs.some(src => src?.includes('googletagmanager'))) {
+    technologies.push({ name: 'Google Analytics', category: 'Analytics', confidence: 'high' });
+  }
+  
+  // Cloudflare detection
+  if (htmlContent.includes('cloudflare') || scriptSrcs.some(src => src?.includes('cloudflare'))) {
+    technologies.push({ name: 'Cloudflare', category: 'CDN/Security', confidence: 'high' });
+  }
+  
+  return technologies;
+}
+
 function analyzeSEO(html: string, url: string): SeoAnalysisResponse {
   const $ = cheerio.load(html);
   
@@ -272,6 +384,9 @@ function analyzeSEO(html: string, url: string): SeoAnalysisResponse {
     });
   }
   
+  // Detect technologies
+  const technologies = detectTechnologies(html, url);
+  
   return {
     url,
     title,
@@ -285,6 +400,7 @@ function analyzeSEO(html: string, url: string): SeoAnalysisResponse {
     performanceScore: Math.round(performanceScore),
     lcpScore: Math.round(lcpScore),
     tbtScore: Math.round(tbtScore),
+    technologies,
     recommendations
   };
 }
@@ -315,6 +431,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         performanceScore: analysis.performanceScore,
         lcpScore: analysis.lcpScore,
         tbtScore: analysis.tbtScore,
+        technologies: analysis.technologies,
         recommendations: analysis.recommendations,
       });
       

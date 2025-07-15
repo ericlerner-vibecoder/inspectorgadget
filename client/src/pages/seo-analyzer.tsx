@@ -13,6 +13,7 @@ import FacebookPreview from "@/components/facebook-preview";
 import TwitterPreview from "@/components/twitter-preview";
 import LinkedInPreview from "@/components/linkedin-preview";
 import RecommendationsSection from "@/components/recommendations-section";
+import TechnologyStack from "@/components/technology-stack";
 import LoadingState from "@/components/loading-state";
 import { useToast } from "@/hooks/use-toast";
 
@@ -138,7 +139,10 @@ export default function SeoAnalyzer() {
         )}
         
         {analysisData && !isAnalyzing && (
-          <RecommendationsSection data={analysisData} />
+          <div className="space-y-4 sm:space-y-6">
+            <TechnologyStack data={analysisData} />
+            <RecommendationsSection data={analysisData} />
+          </div>
         )}
       </main>
 

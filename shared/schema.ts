@@ -16,6 +16,7 @@ export const seoAnalysis = pgTable("seo_analysis", {
   performanceScore: integer("performance_score"),
   lcpScore: integer("lcp_score"),
   tbtScore: integer("tbt_score"),
+  technologies: jsonb("technologies"),
   recommendations: jsonb("recommendations"),
   createdAt: text("created_at").notNull(),
 });
@@ -63,6 +64,11 @@ export const seoAnalysisResponseSchema = z.object({
   performanceScore: z.number(),
   lcpScore: z.number(),
   tbtScore: z.number(),
+  technologies: z.array(z.object({
+    name: z.string(),
+    category: z.string(),
+    confidence: z.enum(["high", "medium", "low"]),
+  })),
   recommendations: z.array(z.object({
     type: z.enum(["error", "warning", "success", "info"]),
     title: z.string(),
