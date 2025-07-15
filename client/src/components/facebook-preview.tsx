@@ -14,12 +14,12 @@ export default function FacebookPreview({ data }: FacebookPreviewProps) {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Facebook Preview
         </h3>
         <div className="border border-gray-200 rounded-lg overflow-hidden">
-          <div className="bg-gray-100 h-48 flex items-center justify-center">
+          <div className="bg-gray-100 h-32 sm:h-48 flex items-center justify-center">
             {hasImage ? (
               <img 
                 src={data.openGraph.image} 
@@ -36,10 +36,10 @@ export default function FacebookPreview({ data }: FacebookPreviewProps) {
               <p className="text-sm text-gray-500">No og:image found</p>
             </div>
           </div>
-          <div className="p-4">
+          <div className="p-3 sm:p-4">
             <div className="text-xs text-gray-500 mb-1">{displaySiteName}</div>
-            <h4 className="font-medium text-gray-900 mb-2 break-words">{displayTitle}</h4>
-            <p className="text-sm text-gray-600 break-words">{displayDescription}</p>
+            <h4 className="font-medium text-gray-900 mb-2 break-words text-sm sm:text-base">{displayTitle}</h4>
+            <p className="text-xs sm:text-sm text-gray-600 break-words">{displayDescription}</p>
           </div>
         </div>
       </CardContent>

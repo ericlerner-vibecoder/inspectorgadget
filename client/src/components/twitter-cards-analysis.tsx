@@ -28,12 +28,12 @@ export default function TwitterCardsAnalysis({ data }: TwitterCardsAnalysisProps
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Twitter Cards
         </h3>
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-3 sm:space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {twitterTags.map((tag) => {
               const Icon = getIcon(tag.value);
               return (

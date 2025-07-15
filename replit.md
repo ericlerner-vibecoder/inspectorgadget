@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application built for SEO analysis of websites. The application allows users to input a website URL and receive comprehensive SEO insights including meta tags analysis, Open Graph data, Twitter Cards, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn).
+This is a full-stack web application built for SEO analysis of websites. The application allows users to input a website URL and receive comprehensive SEO insights including meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app is fully mobile responsive and includes accessibility features.
 
 ## User Preferences
 
@@ -37,8 +37,8 @@ Preferred communication style: Simple, everyday language.
 
 ### Frontend Components
 1. **SEO Analysis Components**:
-   - `SeoOverview`: Displays overall SEO scores and metrics
-   - `MetaTagsAnalysis`: Shows status of title, description, keywords, robots
+   - `SeoOverview`: Displays overall SEO scores, accessibility, and performance metrics with mobile-responsive design
+   - `MetaTagsAnalysis`: Shows status of title, description, keywords, robots with accessibility improvements
    - `OpenGraphAnalysis`: Analyzes Open Graph meta tags
    - `TwitterCardsAnalysis`: Checks Twitter Card implementation
    - `RecommendationsSection`: Provides actionable SEO recommendations
@@ -48,11 +48,12 @@ Preferred communication style: Simple, everyday language.
    - `FacebookPreview`: Displays Facebook share preview
    - `TwitterPreview`: Shows Twitter card preview
    - `LinkedInPreview`: Displays LinkedIn share preview
+   - All preview components are fully mobile responsive
 
 3. **Utility Components**:
-   - `UrlInputSection`: URL input form with validation
+   - `UrlInputSection`: URL input form with validation and mobile-responsive design
    - `LoadingState`: Loading indicator during analysis
-   - Complete shadcn/ui component library
+   - Complete shadcn/ui component library with accessibility enhancements
 
 ### Backend Components
 1. **API Routes**: RESTful endpoints for SEO analysis
@@ -66,12 +67,12 @@ Preferred communication style: Simple, everyday language.
 1. **User Input**: User enters website URL through the frontend form
 2. **API Request**: Frontend sends POST request to `/api/analyze-seo`
 3. **Website Fetching**: Backend fetches the target website's HTML
-4. **HTML Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards
-5. **SEO Scoring**: System calculates SEO scores based on tag presence and quality
-6. **Recommendation Generation**: System generates actionable recommendations
-7. **Data Storage**: Analysis results stored in memory (ready for database)
+4. **HTML Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards, accessibility features, and performance indicators
+5. **SEO Scoring**: System calculates SEO scores, accessibility metrics, and performance scores (LCP, TBT)
+6. **Recommendation Generation**: System generates actionable recommendations for SEO, accessibility, and performance
+7. **Data Storage**: Analysis results stored in PostgreSQL database with full persistence
 8. **Response**: Structured analysis data returned to frontend
-9. **UI Rendering**: Frontend displays analysis results, previews, and recommendations
+9. **UI Rendering**: Frontend displays analysis results, previews, and recommendations in mobile-responsive layout
 
 ## External Dependencies
 

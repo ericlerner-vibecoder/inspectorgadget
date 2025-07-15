@@ -13,12 +13,12 @@ export default function LinkedInPreview({ data }: LinkedInPreviewProps) {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           LinkedIn Preview
         </h3>
         <div className="border border-gray-200 rounded-lg overflow-hidden">
-          <div className="bg-gray-100 h-32 flex items-center justify-center">
+          <div className="bg-gray-100 h-24 sm:h-32 flex items-center justify-center">
             {hasImage ? (
               <img 
                 src={data.openGraph.image} 
@@ -35,8 +35,8 @@ export default function LinkedInPreview({ data }: LinkedInPreviewProps) {
               <p className="text-xs text-gray-500">No image found</p>
             </div>
           </div>
-          <div className="p-3">
-            <h4 className="font-medium text-gray-900 text-sm mb-1 break-words">{displayTitle}</h4>
+          <div className="p-2 sm:p-3">
+            <h4 className="font-medium text-gray-900 text-xs sm:text-sm mb-1 break-words">{displayTitle}</h4>
             <p className="text-xs text-gray-600">{displayDomain}</p>
           </div>
         </div>

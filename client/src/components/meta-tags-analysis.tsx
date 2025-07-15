@@ -39,11 +39,11 @@ export default function MetaTagsAnalysis({ data }: MetaTagsAnalysisProps) {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Meta Tags Analysis
         </h3>
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {/* Title Tag */}
           <div className={`border-l-4 pl-4 ${
             titleStatus.status === 'success' ? 'border-success' :

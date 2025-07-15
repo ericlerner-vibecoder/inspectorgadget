@@ -172,6 +172,97 @@ function analyzeSEO(html: string, url: string): SeoAnalysisResponse {
     });
   }
   
+  // Calculate accessibility score
+  let accessibilityScore = 0;
+  
+  // Check for accessibility features
+  if ($('html').attr('lang')) accessibilityScore += 20;
+  if ($('img[alt]').length > 0) accessibilityScore += 15;
+  if ($('h1').length === 1) accessibilityScore += 15;
+  if ($('h2, h3, h4, h5, h6').length > 0) accessibilityScore += 10;
+  if ($('button, input, textarea, select').length > 0) {
+    if ($('label').length > 0) accessibilityScore += 10;
+  }
+  if ($('meta[name="viewport"]').length > 0) accessibilityScore += 20;
+  if ($('skip-link, .skip-link, [href="#main"], [href="#content"]').length > 0) accessibilityScore += 10;
+  
+  // Calculate performance scores (simulated based on HTML analysis)
+  let performanceScore = 70; // Base score
+  let lcpScore = 70; // Largest Contentful Paint
+  let tbtScore = 70; // Total Blocking Time
+  
+  // Deduct points for performance issues
+  const images = $('img');
+  const scripts = $('script');
+  const stylesheets = $('link[rel="stylesheet"]');
+  
+  // LCP analysis
+  if (images.length > 10) lcpScore -= 20;
+  if (scripts.length > 5) lcpScore -= 15;
+  if (!$('img[loading="lazy"]').length && images.length > 0) lcpScore -= 10;
+  
+  // TBT analysis
+  if (scripts.length > 10) tbtScore -= 30;
+  if ($('script[src*="jquery"]').length > 0) tbtScore -= 10;
+  if (stylesheets.length > 5) tbtScore -= 15;
+  
+  // Performance improvements
+  if ($('link[rel="preload"]').length > 0) {
+    performanceScore += 10;
+    lcpScore += 10;
+  }
+  if ($('meta[name="viewport"]').length > 0) {
+    performanceScore += 10;
+  }
+  
+  // Ensure scores are within bounds
+  accessibilityScore = Math.max(0, Math.min(100, accessibilityScore));
+  performanceScore = Math.max(0, Math.min(100, performanceScore));
+  lcpScore = Math.max(0, Math.min(100, lcpScore));
+  tbtScore = Math.max(0, Math.min(100, tbtScore));
+  
+  // Add accessibility recommendations
+  if (!$('html').attr('lang')) {
+    recommendations.push({
+      type: "error",
+      title: "Missing Language Declaration",
+      description: "Add a lang attribute to your HTML tag to improve accessibility for screen readers."
+    });
+  }
+  
+  if ($('img:not([alt])').length > 0) {
+    recommendations.push({
+      type: "error",
+      title: "Missing Alt Text",
+      description: "Add alt attributes to all images for better accessibility and SEO."
+    });
+  }
+  
+  if (!$('meta[name="viewport"]').length) {
+    recommendations.push({
+      type: "error",
+      title: "Missing Viewport Meta Tag",
+      description: "Add a viewport meta tag to ensure your site is mobile-friendly."
+    });
+  }
+  
+  // Add performance recommendations
+  if (scripts.length > 5) {
+    recommendations.push({
+      type: "warning",
+      title: "Too Many Scripts",
+      description: "Consider reducing the number of JavaScript files to improve page load speed."
+    });
+  }
+  
+  if (images.length > 5 && !$('img[loading="lazy"]').length) {
+    recommendations.push({
+      type: "warning",
+      title: "Enable Lazy Loading",
+      description: "Add loading=\"lazy\" to images to improve page load performance."
+    });
+  }
+  
   // Additional recommendations
   if (score >= 80) {
     recommendations.push({
@@ -190,6 +281,10 @@ function analyzeSEO(html: string, url: string): SeoAnalysisResponse {
     openGraph,
     twitterCards,
     score: Math.round(score),
+    accessibilityScore: Math.round(accessibilityScore),
+    performanceScore: Math.round(performanceScore),
+    lcpScore: Math.round(lcpScore),
+    tbtScore: Math.round(tbtScore),
     recommendations
   };
 }
@@ -216,6 +311,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         openGraph: analysis.openGraph,
         twitterCards: analysis.twitterCards,
         score: analysis.score,
+        accessibilityScore: analysis.accessibilityScore,
+        performanceScore: analysis.performanceScore,
+        lcpScore: analysis.lcpScore,
+        tbtScore: analysis.tbtScore,
         recommendations: analysis.recommendations,
       });
       

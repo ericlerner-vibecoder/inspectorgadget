@@ -21,12 +21,12 @@ export default function UrlInputSection({ onAnalyze, isAnalyzing }: UrlInputSect
   };
 
   return (
-    <Card className="mb-8">
-      <CardContent className="p-6">
-        <h2 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+    <Card className="mb-6 sm:mb-8">
+      <CardContent className="p-4 sm:p-6">
+        <h2 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Website URL Analysis
         </h2>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <div className="flex-1">
             <Label htmlFor="url-input" className="block text-sm font-medium text-gray-700 mb-2">
               Enter Website URL
@@ -38,10 +38,15 @@ export default function UrlInputSection({ onAnalyze, isAnalyzing }: UrlInputSect
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://example.com"
               required
+              className="w-full"
             />
           </div>
           <div className="flex items-end">
-            <Button type="submit" disabled={isAnalyzing || !url.trim()}>
+            <Button 
+              type="submit" 
+              disabled={isAnalyzing || !url.trim()}
+              className="w-full sm:w-auto"
+            >
               <Search className="h-4 w-4 mr-2" />
               {isAnalyzing ? "Analyzing..." : "Analyze"}
             </Button>

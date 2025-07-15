@@ -13,19 +13,19 @@ export default function GooglePreview({ data }: GooglePreviewProps) {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Google Search Preview
         </h3>
-        <div className="border border-gray-200 rounded-lg p-4">
-          <div className="flex items-center text-sm text-gray-600 mb-2">
-            <Globe className="h-4 w-4 mr-2" />
-            <span className="break-all">{displayUrl}</span>
+        <div className="border border-gray-200 rounded-lg p-3 sm:p-4">
+          <div className="flex items-center text-xs sm:text-sm text-gray-600 mb-2">
+            <Globe className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2 flex-shrink-0" />
+            <span className="break-all truncate">{displayUrl}</span>
           </div>
-          <h4 className="text-lg text-blue-600 hover:underline cursor-pointer mb-2 break-words">
+          <h4 className="text-base sm:text-lg text-blue-600 hover:underline cursor-pointer mb-2 break-words">
             {displayTitle}
           </h4>
-          <p className="text-sm text-gray-600 break-words">
+          <p className="text-xs sm:text-sm text-gray-600 break-words">
             {displayDescription}
           </p>
         </div>

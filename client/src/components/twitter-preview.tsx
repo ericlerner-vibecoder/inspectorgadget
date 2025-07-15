@@ -14,12 +14,12 @@ export default function TwitterPreview({ data }: TwitterPreviewProps) {
 
   return (
     <Card>
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Twitter Preview
         </h3>
         <div className="border border-gray-200 rounded-lg overflow-hidden">
-          <div className="bg-gray-100 h-40 flex items-center justify-center">
+          <div className="bg-gray-100 h-32 sm:h-40 flex items-center justify-center">
             {hasImage ? (
               <img 
                 src={data.twitterCards.image} 
@@ -36,9 +36,9 @@ export default function TwitterPreview({ data }: TwitterPreviewProps) {
               <p className="text-sm text-gray-500">No twitter:image found</p>
             </div>
           </div>
-          <div className="p-4">
-            <h4 className="font-medium text-gray-900 mb-2 break-words">{displayTitle}</h4>
-            <p className="text-sm text-gray-600 mb-2 break-words">{displayDescription}</p>
+          <div className="p-3 sm:p-4">
+            <h4 className="font-medium text-gray-900 mb-2 break-words text-sm sm:text-base">{displayTitle}</h4>
+            <p className="text-xs sm:text-sm text-gray-600 mb-2 break-words">{displayDescription}</p>
             <div className="text-xs text-gray-500">{displayDomain}</div>
           </div>
         </div>

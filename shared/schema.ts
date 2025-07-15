@@ -12,6 +12,10 @@ export const seoAnalysis = pgTable("seo_analysis", {
   openGraph: jsonb("open_graph"),
   twitterCards: jsonb("twitter_cards"),
   score: integer("score"),
+  accessibilityScore: integer("accessibility_score"),
+  performanceScore: integer("performance_score"),
+  lcpScore: integer("lcp_score"),
+  tbtScore: integer("tbt_score"),
   recommendations: jsonb("recommendations"),
   createdAt: text("created_at").notNull(),
 });
@@ -55,6 +59,10 @@ export const seoAnalysisResponseSchema = z.object({
     site: z.string().nullable(),
   }),
   score: z.number(),
+  accessibilityScore: z.number(),
+  performanceScore: z.number(),
+  lcpScore: z.number(),
+  tbtScore: z.number(),
   recommendations: z.array(z.object({
     type: z.enum(["error", "warning", "success", "info"]),
     title: z.string(),

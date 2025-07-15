@@ -32,6 +32,11 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
      (data.twitterCards.creator ? 1 : 0)) / 5 * 100
   );
 
+  const accessibilityScore = data.accessibilityScore || 0;
+  const performanceScore = data.performanceScore || 0;
+  const lcpScore = data.lcpScore || 0;
+  const tbtScore = data.tbtScore || 0;
+
   const getScoreColor = (score: number) => {
     if (score >= 80) return "text-success";
     if (score >= 60) return "text-warning";
@@ -90,7 +95,7 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-600">Essential Tags</span>
             <div className="flex items-center">
-              <div className="w-32 bg-gray-200 rounded-full h-2 mr-2">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
                 <div 
                   className={`h-2 rounded-full ${getProgressColor(essentialScore)}`}
                   style={{ width: `${essentialScore}%` }}
@@ -104,7 +109,7 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-600">Open Graph</span>
             <div className="flex items-center">
-              <div className="w-32 bg-gray-200 rounded-full h-2 mr-2">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
                 <div 
                   className={`h-2 rounded-full ${getProgressColor(ogScore)}`}
                   style={{ width: `${ogScore}%` }}
@@ -118,7 +123,7 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-600">Twitter Cards</span>
             <div className="flex items-center">
-              <div className="w-32 bg-gray-200 rounded-full h-2 mr-2">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
                 <div 
                   className={`h-2 rounded-full ${getProgressColor(twitterScore)}`}
                   style={{ width: `${twitterScore}%` }}
@@ -126,6 +131,62 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
               </div>
               <span className={`text-sm ${getScoreColor(twitterScore)}`}>
                 {Math.round(twitterScore)}%
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">Accessibility</span>
+            <div className="flex items-center">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
+                <div 
+                  className={`h-2 rounded-full ${getProgressColor(accessibilityScore)}`}
+                  style={{ width: `${accessibilityScore}%` }}
+                />
+              </div>
+              <span className={`text-sm ${getScoreColor(accessibilityScore)}`}>
+                {Math.round(accessibilityScore)}%
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">Performance</span>
+            <div className="flex items-center">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
+                <div 
+                  className={`h-2 rounded-full ${getProgressColor(performanceScore)}`}
+                  style={{ width: `${performanceScore}%` }}
+                />
+              </div>
+              <span className={`text-sm ${getScoreColor(performanceScore)}`}>
+                {Math.round(performanceScore)}%
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">Loads Fast (LCP)</span>
+            <div className="flex items-center">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
+                <div 
+                  className={`h-2 rounded-full ${getProgressColor(lcpScore)}`}
+                  style={{ width: `${lcpScore}%` }}
+                />
+              </div>
+              <span className={`text-sm ${getScoreColor(lcpScore)}`}>
+                {Math.round(lcpScore)}%
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm text-gray-600">Feels Fast (TBT)</span>
+            <div className="flex items-center">
+              <div className="w-20 sm:w-32 bg-gray-200 rounded-full h-2 mr-2">
+                <div 
+                  className={`h-2 rounded-full ${getProgressColor(tbtScore)}`}
+                  style={{ width: `${tbtScore}%` }}
+                />
+              </div>
+              <span className={`text-sm ${getScoreColor(tbtScore)}`}>
+                {Math.round(tbtScore)}%
               </span>
             </div>
           </div>

@@ -47,12 +47,12 @@ export default function RecommendationsSection({ data }: RecommendationsSectionP
   };
 
   return (
-    <Card className="mt-8">
-      <CardContent className="p-6">
-        <h3 className="text-lg font-inter font-semibold text-gray-900 mb-4">
+    <Card className="mt-6 sm:mt-8">
+      <CardContent className="p-4 sm:p-6">
+        <h3 className="text-base sm:text-lg font-inter font-semibold text-gray-900 mb-3 sm:mb-4">
           Recommendations
         </h3>
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {data.recommendations.map((recommendation, index) => {
             const Icon = getIcon(recommendation.type);
             return (

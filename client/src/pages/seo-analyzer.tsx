@@ -85,26 +85,27 @@ export default function SeoAnalyzer() {
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center">
+            <div className="flex items-center min-w-0 flex-1">
               <div className="flex-shrink-0">
                 <Search className="text-primary text-2xl" />
               </div>
-              <div className="ml-3">
-                <h1 className="text-xl font-inter font-semibold text-gray-900">
+              <div className="ml-3 min-w-0">
+                <h1 className="text-lg sm:text-xl font-inter font-semibold text-gray-900 truncate">
                   SEO Meta Tag Analyzer
                 </h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600 hidden sm:block">
                   Analyze and optimize your website's SEO meta tags
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="icon">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
                 <HelpCircle className="h-5 w-5" />
               </Button>
-              <Button onClick={handleExport} disabled={!analysisData}>
-                <Download className="h-4 w-4 mr-2" />
-                Export Report
+              <Button onClick={handleExport} disabled={!analysisData} size="sm" className="text-xs sm:text-sm">
+                <Download className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Export Report</span>
+                <span className="sm:hidden">Export</span>
               </Button>
             </div>
           </div>
@@ -117,9 +118,9 @@ export default function SeoAnalyzer() {
         {isAnalyzing && <LoadingState />}
         
         {analysisData && !isAnalyzing && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
             {/* Left Column: SEO Analysis */}
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <SeoOverview data={analysisData} />
               <MetaTagsAnalysis data={analysisData} />
               <OpenGraphAnalysis data={analysisData} />
@@ -127,7 +128,7 @@ export default function SeoAnalyzer() {
             </div>
 
             {/* Right Column: Previews */}
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <GooglePreview data={analysisData} />
               <FacebookPreview data={analysisData} />
               <TwitterPreview data={analysisData} />
