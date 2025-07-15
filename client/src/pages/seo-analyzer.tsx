@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, Download, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { type SeoAnalysisResponse } from "@shared/schema";
 import UrlInputSection from "@/components/url-input-section";
@@ -14,6 +15,8 @@ import TwitterPreview from "@/components/twitter-preview";
 import LinkedInPreview from "@/components/linkedin-preview";
 import RecommendationsSection from "@/components/recommendations-section";
 import TechnologyStack from "@/components/technology-stack";
+import SEODashboard from "@/components/seo-dashboard";
+import SEOHelp from "@/components/seo-help";
 import LoadingState from "@/components/loading-state";
 import { useToast } from "@/hooks/use-toast";
 
@@ -81,29 +84,37 @@ export default function SeoAnalyzer() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
+      <header className="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center min-w-0 flex-1">
               <div className="flex-shrink-0">
-                <Search className="text-primary text-2xl" />
+                <div className="p-2 bg-white/20 rounded-lg">
+                  <Search className="text-white text-xl" />
+                </div>
               </div>
               <div className="ml-3 min-w-0">
-                <h1 className="text-lg sm:text-xl font-inter font-semibold text-gray-900 truncate">
-                  SEO Meta Tag Analyzer
+                <h1 className="text-lg sm:text-xl font-inter font-semibold text-white truncate">
+                  SEO Analyzer
                 </h1>
-                <p className="text-xs sm:text-sm text-gray-600 hidden sm:block">
-                  Analyze and optimize your website's SEO meta tags
+                <p className="text-xs sm:text-sm text-blue-100 hidden sm:block">
+                  Analyze and optimize your website's search visibility
                 </p>
               </div>
             </div>
             <div className="flex items-center space-x-2 sm:space-x-4">
-              <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+              <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-white hover:bg-white/20">
                 <HelpCircle className="h-5 w-5" />
               </Button>
-              <Button onClick={handleExport} disabled={!analysisData} size="sm" className="text-xs sm:text-sm">
+              <Button 
+                onClick={handleExport} 
+                disabled={!analysisData} 
+                size="sm" 
+                className="text-xs sm:text-sm bg-white/20 hover:bg-white/30 text-white border-white/20"
+                variant="outline"
+              >
                 <Download className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                 <span className="hidden sm:inline">Export Report</span>
                 <span className="sm:hidden">Export</span>
@@ -114,44 +125,130 @@ export default function SeoAnalyzer() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Banner */}
+        {!analysisData && !isAnalyzing && (
+          <div className="text-center mb-8">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+                Optimize Your Website's Search Visibility
+              </h2>
+              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-6">
+                Get instant insights into your website's SEO performance, accessibility, and social media optimization. 
+                Enter any URL below to get started.
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                  <span>Meta Tags Analysis</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <span>Social Media Preview</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                  <span>Performance Metrics</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <span>Technology Detection</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        
         <UrlInputSection onAnalyze={handleAnalyze} isAnalyzing={isAnalyzing} />
         
         {isAnalyzing && <LoadingState />}
         
         {analysisData && !isAnalyzing && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-            {/* Left Column: SEO Analysis */}
-            <div className="space-y-4 sm:space-y-6">
-              <SeoOverview data={analysisData} />
-              <MetaTagsAnalysis data={analysisData} />
-              <OpenGraphAnalysis data={analysisData} />
-              <TwitterCardsAnalysis data={analysisData} />
-            </div>
-
-            {/* Right Column: Previews */}
-            <div className="space-y-4 sm:space-y-6">
-              <GooglePreview data={analysisData} />
-              <FacebookPreview data={analysisData} />
-              <TwitterPreview data={analysisData} />
-              <LinkedInPreview data={analysisData} />
-            </div>
-          </div>
+          <Tabs defaultValue="dashboard" className="w-full">
+            <TabsList className="grid w-full grid-cols-5 mb-6">
+              <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+              <TabsTrigger value="analysis">Analysis</TabsTrigger>
+              <TabsTrigger value="previews">Previews</TabsTrigger>
+              <TabsTrigger value="recommendations">Actions</TabsTrigger>
+              <TabsTrigger value="help">Help</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="dashboard">
+              <SEODashboard data={analysisData} />
+            </TabsContent>
+            
+            <TabsContent value="analysis">
+              <div className="space-y-4 sm:space-y-6">
+                <SeoOverview data={analysisData} />
+                <MetaTagsAnalysis data={analysisData} />
+                <OpenGraphAnalysis data={analysisData} />
+                <TwitterCardsAnalysis data={analysisData} />
+                <TechnologyStack data={analysisData} />
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="previews">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <GooglePreview data={analysisData} />
+                <FacebookPreview data={analysisData} />
+                <TwitterPreview data={analysisData} />
+                <LinkedInPreview data={analysisData} />
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="recommendations">
+              <RecommendationsSection data={analysisData} />
+            </TabsContent>
+            
+            <TabsContent value="help">
+              <SEOHelp />
+            </TabsContent>
+          </Tabs>
         )}
         
-        {analysisData && !isAnalyzing && (
-          <div className="space-y-4 sm:space-y-6">
-            <TechnologyStack data={analysisData} />
-            <RecommendationsSection data={analysisData} />
+        {!analysisData && !isAnalyzing && (
+          <div className="mt-12">
+            <SEOHelp />
           </div>
         )}
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center">
-            <p className="text-gray-600 text-sm">
-              SEO Meta Tag Analyzer - Optimize your website's SEO performance
+      <footer className="bg-white dark:bg-gray-800 border-t mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-2 mb-4">
+                <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                  <Search className="text-blue-600 text-xl" />
+                </div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">SEO Analyzer</h3>
+              </div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Helping websites improve their search engine visibility and user experience.
+              </p>
+            </div>
+            <div className="text-center">
+              <h4 className="font-medium text-gray-900 dark:text-white mb-4">What We Analyze</h4>
+              <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                <li>Meta tags and descriptions</li>
+                <li>Social media optimization</li>
+                <li>Performance metrics</li>
+                <li>Accessibility features</li>
+              </ul>
+            </div>
+            <div className="text-center md:text-right">
+              <h4 className="font-medium text-gray-900 dark:text-white mb-4">Features</h4>
+              <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-2">
+                <li>Real-time analysis</li>
+                <li>Visual previews</li>
+                <li>Technology detection</li>
+                <li>Actionable recommendations</li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-200 dark:border-gray-700 mt-8 pt-8 text-center">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              © 2024 SEO Analyzer. Built for better web experiences.
             </p>
           </div>
         </div>

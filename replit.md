@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application built for SEO analysis of websites. The application allows users to input a website URL and receive comprehensive SEO insights including meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app is fully mobile responsive and includes accessibility features.
+This is a full-stack web application built for SEO analysis of websites. The application allows users to input a website URL and receive comprehensive SEO insights including meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, technology detection, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app features a modern, beginner-friendly interface with visual dashboards, comprehensive help sections, and tabbed navigation for easy access to different types of analysis.
 
 ## User Preferences
 
@@ -36,21 +36,28 @@ Preferred communication style: Simple, everyday language.
 ## Key Components
 
 ### Frontend Components
-1. **SEO Analysis Components**:
+1. **Visual Dashboard Components**:
+   - `SEODashboard`: Main dashboard with hero section, quick stats, and priority actions
+   - `CategorySummary`: Visual category summaries with progress bars and scores
+   - `SEOHelp`: Comprehensive help section with FAQ, scoring guide, and SEO tips
+   - Modern tabbed interface for easy navigation between different analysis views
+
+2. **SEO Analysis Components**:
    - `SeoOverview`: Displays overall SEO scores, accessibility, and performance metrics with mobile-responsive design
    - `MetaTagsAnalysis`: Shows status of title, description, keywords, robots with accessibility improvements
    - `OpenGraphAnalysis`: Analyzes Open Graph meta tags
    - `TwitterCardsAnalysis`: Checks Twitter Card implementation
+   - `TechnologyStack`: Displays detected technologies with confidence levels and categorization
    - `RecommendationsSection`: Provides actionable SEO recommendations
 
-2. **Preview Components**:
+3. **Preview Components**:
    - `GooglePreview`: Shows how the page appears in Google search results
    - `FacebookPreview`: Displays Facebook share preview
    - `TwitterPreview`: Shows Twitter card preview
    - `LinkedInPreview`: Displays LinkedIn share preview
    - All preview components are fully mobile responsive
 
-3. **Utility Components**:
+4. **Utility Components**:
    - `UrlInputSection`: URL input form with validation and mobile-responsive design
    - `LoadingState`: Loading indicator during analysis
    - Complete shadcn/ui component library with accessibility enhancements
