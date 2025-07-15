@@ -31,7 +31,7 @@ export type SeoAnalysis = typeof seoAnalysis.$inferSelect;
 
 // SEO Analysis Request Schema
 export const seoAnalysisRequestSchema = z.object({
-  url: z.string().url("Please enter a valid URL"),
+  url: z.string().min(1, "Please enter a URL"),
 });
 
 export type SeoAnalysisRequest = z.infer<typeof seoAnalysisRequestSchema>;

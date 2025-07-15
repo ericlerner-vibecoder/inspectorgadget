@@ -13,10 +13,23 @@ interface UrlInputSectionProps {
 export default function UrlInputSection({ onAnalyze, isAnalyzing }: UrlInputSectionProps) {
   const [url, setUrl] = useState("");
 
+  const normalizeUrl = (inputUrl: string): string => {
+    const trimmedUrl = inputUrl.trim();
+    
+    // If URL already has protocol, return as is
+    if (trimmedUrl.startsWith('http://') || trimmedUrl.startsWith('https://')) {
+      return trimmedUrl;
+    }
+    
+    // Add https:// as default protocol
+    return `https://${trimmedUrl}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (url.trim()) {
-      onAnalyze(url.trim());
+      const normalizedUrl = normalizeUrl(url);
+      onAnalyze(normalizedUrl);
     }
   };
 
@@ -33,10 +46,10 @@ export default function UrlInputSection({ onAnalyze, isAnalyzing }: UrlInputSect
             </Label>
             <Input
               id="url-input"
-              type="url"
+              type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example.com"
+              placeholder="example.com (https:// will be added automatically)"
               required
               className="w-full"
             />

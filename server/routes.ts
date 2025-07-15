@@ -409,7 +409,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   app.post('/api/analyze-seo', async (req, res) => {
     try {
-      const { url } = seoAnalysisRequestSchema.parse(req.body);
+      const { url: inputUrl } = seoAnalysisRequestSchema.parse(req.body);
+      
+      // Normalize URL by adding protocol if missing
+      const normalizeUrl = (url: string): string => {
+        const trimmedUrl = url.trim();
+        if (trimmedUrl.startsWith('http://') || trimmedUrl.startsWith('https://')) {
+          return trimmedUrl;
+        }
+        return `https://${trimmedUrl}`;
+      };
+      
+      const url = normalizeUrl(inputUrl);
       
       // Fetch website HTML
       const html = await fetchWebsiteHTML(url);
