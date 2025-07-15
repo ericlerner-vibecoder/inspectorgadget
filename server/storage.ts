@@ -1,4 +1,6 @@
 import { seoAnalysis, type SeoAnalysis, type InsertSeoAnalysis } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getSeoAnalysis(id: number): Promise<SeoAnalysis | undefined>;
@@ -7,39 +9,33 @@ export interface IStorage {
   getAllSeoAnalyses(): Promise<SeoAnalysis[]>;
 }
 
-export class MemStorage implements IStorage {
-  private analyses: Map<number, SeoAnalysis>;
-  currentId: number;
-
-  constructor() {
-    this.analyses = new Map();
-    this.currentId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getSeoAnalysis(id: number): Promise<SeoAnalysis | undefined> {
-    return this.analyses.get(id);
+    const [analysis] = await db.select().from(seoAnalysis).where(eq(seoAnalysis.id, id));
+    return analysis || undefined;
   }
 
   async getSeoAnalysisByUrl(url: string): Promise<SeoAnalysis | undefined> {
-    return Array.from(this.analyses.values()).find(
-      (analysis) => analysis.url === url,
-    );
+    const [analysis] = await db.select().from(seoAnalysis).where(eq(seoAnalysis.url, url));
+    return analysis || undefined;
   }
 
   async createSeoAnalysis(insertAnalysis: InsertSeoAnalysis): Promise<SeoAnalysis> {
-    const id = this.currentId++;
-    const analysis: SeoAnalysis = {
+    const analysisWithTimestamp = {
       ...insertAnalysis,
-      id,
       createdAt: new Date().toISOString(),
     };
-    this.analyses.set(id, analysis);
+    
+    const [analysis] = await db
+      .insert(seoAnalysis)
+      .values(analysisWithTimestamp)
+      .returning();
     return analysis;
   }
 
   async getAllSeoAnalyses(): Promise<SeoAnalysis[]> {
-    return Array.from(this.analyses.values());
+    return await db.select().from(seoAnalysis);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
