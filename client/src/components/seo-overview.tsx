@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 import { type SeoAnalysisResponse } from "@shared/schema";
 
 interface SeoOverviewProps {
@@ -43,6 +44,18 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
     return "bg-error";
   };
 
+  const getScoreIcon = (score: number) => {
+    if (score >= 80) return CheckCircle;
+    if (score >= 60) return AlertTriangle;
+    return XCircle;
+  };
+
+  const getScoreLabel = (score: number) => {
+    if (score >= 80) return "Good";
+    if (score >= 60) return "Needs Improvement";
+    return "Poor";
+  };
+
   return (
     <Card>
       <CardContent className="p-6">
@@ -51,10 +64,26 @@ export default function SeoOverview({ data }: SeoOverviewProps) {
             SEO Score Overview
           </h3>
           <div className="flex items-center">
-            <div className={`text-2xl font-bold mr-2 ${getScoreColor(data.score)}`}>
-              {data.score}
+            <div className="flex items-center mr-2">
+              {(() => {
+                const Icon = getScoreIcon(data.score);
+                return (
+                  <Icon 
+                    className={`h-6 w-6 mr-2 ${getScoreColor(data.score)}`}
+                    aria-label={`SEO score status: ${getScoreLabel(data.score)}`}
+                  />
+                );
+              })()}
+              <div className={`text-2xl font-bold ${getScoreColor(data.score)}`}>
+                {data.score}
+              </div>
             </div>
-            <span className="text-sm text-gray-600">/100</span>
+            <div className="text-sm text-gray-600">
+              <span>/100</span>
+              <div className={`text-xs ${getScoreColor(data.score)}`}>
+                {getScoreLabel(data.score)}
+              </div>
+            </div>
           </div>
         </div>
         <div className="space-y-3">
