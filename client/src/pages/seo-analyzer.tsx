@@ -84,35 +84,35 @@ export default function SeoAnalyzer() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-      {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
+    <div className="min-h-screen">
+      {/* Header - Eric Lerner Style */}
+      <header className="portfolio-card border-b-0 rounded-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-20">
             <div className="flex items-center min-w-0 flex-1">
               <div className="flex-shrink-0">
-                <div className="p-2 bg-white/20 rounded-lg">
-                  <Search className="text-white text-xl" />
+                <div className="p-3 bg-primary/10 rounded-xl border border-primary/20">
+                  <Search className="text-primary text-xl" />
                 </div>
               </div>
-              <div className="ml-3 min-w-0">
-                <h1 className="text-lg sm:text-xl font-inter font-semibold text-white truncate">
+              <div className="ml-4 min-w-0">
+                <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   SEO Analyzer
                 </h1>
-                <p className="text-xs sm:text-sm text-blue-100 hidden sm:block">
-                  Analyze and optimize your website's search visibility
+                <p className="text-sm sm:text-base text-muted-foreground mt-1">
+                  Professional SEO Analysis & Optimization
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-2 sm:space-x-4">
-              <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-white hover:bg-white/20">
+            <div className="flex items-center space-x-3">
+              <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-muted-foreground hover:text-foreground">
                 <HelpCircle className="h-5 w-5" />
               </Button>
               <Button 
                 onClick={handleExport} 
                 disabled={!analysisData} 
                 size="sm" 
-                className="text-xs sm:text-sm bg-white/20 hover:bg-white/30 text-white border-white/20"
+                className="text-xs sm:text-sm"
                 variant="outline"
               >
                 <Download className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
@@ -125,33 +125,35 @@ export default function SeoAnalyzer() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Welcome Banner */}
+        {/* Welcome Banner - Eric Lerner Style */}
         {!analysisData && !isAnalyzing && (
           <div className="text-center mb-8">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                Optimize Your Website's Search Visibility
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6 tracking-tight">
+                Analyze & Optimize
+                <br />
+                <span className="metric-highlight">Website Performance</span>
               </h2>
-              <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-6">
-                Get instant insights into your website's SEO performance, accessibility, and social media optimization. 
-                Enter any URL below to get started.
+              <p className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed">
+                Comprehensive SEO analysis, performance insights, and social media optimization. 
+                Get actionable recommendations to boost your search visibility.
               </p>
-              <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                  <span>Meta Tags Analysis</span>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div className="portfolio-card p-4 rounded-lg">
+                  <div className="w-3 h-3 bg-primary rounded-full mx-auto mb-2"></div>
+                  <span className="text-foreground font-medium">Meta Tags Analysis</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span>Social Media Preview</span>
+                <div className="portfolio-card p-4 rounded-lg">
+                  <div className="w-3 h-3 bg-success rounded-full mx-auto mb-2"></div>
+                  <span className="text-foreground font-medium">Social Media Preview</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
-                  <span>Performance Metrics</span>
+                <div className="portfolio-card p-4 rounded-lg">
+                  <div className="w-3 h-3 bg-warning rounded-full mx-auto mb-2"></div>
+                  <span className="text-foreground font-medium">Performance Metrics</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                  <span>Technology Detection</span>
+                <div className="portfolio-card p-4 rounded-lg">
+                  <div className="w-3 h-3 bg-info rounded-full mx-auto mb-2"></div>
+                  <span className="text-foreground font-medium">Technology Detection</span>
                 </div>
               </div>
             </div>

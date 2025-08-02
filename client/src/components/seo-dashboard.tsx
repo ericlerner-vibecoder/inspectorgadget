@@ -91,234 +91,209 @@ export default function SEODashboard({ data }: SEODashboardProps) {
   const suggestions = data.recommendations.filter(r => r.type === 'info').length;
 
   return (
-    <div className="space-y-6">
-      {/* Hero Section */}
-      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200">
-        <CardContent className="p-8">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-full">
-                  <BarChart3 className="w-6 h-6 text-blue-600" />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold">SEO Health Report</h1>
-                  <p className="text-muted-foreground">{data.url}</p>
-                </div>
+    <div className="space-y-8">
+      {/* Hero Section - Eric Lerner Style */}
+      <div className="metric-card p-8 rounded-xl">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="space-y-4">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-primary/10 rounded-xl border border-primary/20">
+                <BarChart3 className="w-8 h-8 text-primary" />
               </div>
-              <div className="flex items-center gap-2 mt-3">
-                {overallScore.icon}
-                <span className={`text-3xl font-bold ${overallScore.color}`}>
-                  {overallScore.score}%
-                </span>
-                <Badge variant="secondary" className="ml-2">
-                  {overallScore.label}
-                </Badge>
+              <div>
+                <h1 className="text-3xl font-bold text-foreground tracking-tight">SEO Analysis Results</h1>
+                <p className="text-muted-foreground mt-1">{data.url}</p>
               </div>
-              <p className="text-sm text-muted-foreground">{overallScore.description}</p>
             </div>
             
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Export Report
-              </Button>
-              <Button size="sm">
-                <ExternalLink className="w-4 h-4 mr-2" />
-                View Site
-              </Button>
+            <div className="flex items-center gap-2 mt-4">
+              {overallScore.icon}
+              <span className="success-metric">
+                {overallScore.score}%
+              </span>
+              <Badge variant="secondary" className="ml-2">
+                {overallScore.label}
+              </Badge>
             </div>
+            <p className="text-muted-foreground">{overallScore.description}</p>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Quick Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="text-center">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-red-600">{criticalIssues}</div>
-            <div className="text-sm text-muted-foreground">Critical Issues</div>
-          </CardContent>
-        </Card>
-        <Card className="text-center">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-yellow-600">{warnings}</div>
-            <div className="text-sm text-muted-foreground">Warnings</div>
-          </CardContent>
-        </Card>
-        <Card className="text-center">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-blue-600">{suggestions}</div>
-            <div className="text-sm text-muted-foreground">Suggestions</div>
-          </CardContent>
-        </Card>
-        <Card className="text-center">
-          <CardContent className="p-4">
-            <div className="text-2xl font-bold text-green-600">{data.technologies?.length || 0}</div>
-            <div className="text-sm text-muted-foreground">Technologies</div>
-          </CardContent>
-        </Card>
+          
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Button variant="outline" size="sm">
+              <Download className="w-4 h-4 mr-2" />
+              Export Report
+            </Button>
+            <Button size="sm">
+              <ExternalLink className="w-4 h-4 mr-2" />
+              View Site
+            </Button>
+          </div>
+        </div>
       </div>
 
-      {/* Category Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader className="pb-3">
-            <div className="flex items-center gap-2">
-              <Eye className="w-5 h-5 text-blue-600" />
-              <CardTitle className="text-sm">Meta Tags</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-2xl font-bold text-blue-600">{metaTagsScore}%</span>
-                <Badge variant="secondary">
-                  {metaTagsScore >= 80 ? "Excellent" : metaTagsScore >= 60 ? "Good" : "Needs Work"}
-                </Badge>
-              </div>
-              <Progress value={metaTagsScore} className="h-2" />
-              <div className="text-xs text-muted-foreground">
-                Foundation for search visibility
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      {/* Key Metrics - Eric Lerner Style */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="metric-card p-6 rounded-xl text-center">
+          <div className="text-5xl font-bold text-error mb-2">{criticalIssues}</div>
+          <div className="text-sm text-muted-foreground font-medium">Critical Issues</div>
+        </div>
+        <div className="metric-card p-6 rounded-xl text-center">
+          <div className="text-5xl font-bold text-warning mb-2">{warnings}</div>
+          <div className="text-sm text-muted-foreground font-medium">Warnings</div>
+        </div>
+        <div className="metric-card p-6 rounded-xl text-center">
+          <div className="text-5xl font-bold text-info mb-2">{suggestions}</div>
+          <div className="text-sm text-muted-foreground font-medium">Suggestions</div>
+        </div>
+        <div className="metric-card p-6 rounded-xl text-center">
+          <div className="text-5xl font-bold text-success mb-2">{data.technologies?.length || 0}</div>
+          <div className="text-sm text-muted-foreground font-medium">Technologies</div>
+        </div>
+      </div>
 
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader className="pb-3">
-            <div className="flex items-center gap-2">
-              <Share2 className="w-5 h-5 text-purple-600" />
-              <CardTitle className="text-sm">Social Media</CardTitle>
+      {/* Category Performance */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="portfolio-card p-6 rounded-xl">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Eye className="w-5 h-5 text-primary" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-2xl font-bold text-purple-600">{socialMediaScore}%</span>
-                <Badge variant="secondary">
-                  {socialMediaScore >= 80 ? "Excellent" : socialMediaScore >= 60 ? "Good" : "Needs Work"}
-                </Badge>
-              </div>
-              <Progress value={socialMediaScore} className="h-2" />
-              <div className="text-xs text-muted-foreground">
-                How your site appears when shared
-              </div>
+            <h3 className="text-sm font-medium text-foreground">Meta Tags</h3>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-3xl font-bold metric-highlight">{metaTagsScore}%</span>
+              <Badge variant="secondary">
+                {metaTagsScore >= 80 ? "Excellent" : metaTagsScore >= 60 ? "Good" : "Needs Work"}
+              </Badge>
             </div>
-          </CardContent>
-        </Card>
+            <Progress value={metaTagsScore} className="h-2" />
+            <div className="text-xs text-muted-foreground">
+              Foundation for search visibility
+            </div>
+          </div>
+        </div>
 
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader className="pb-3">
-            <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-green-600" />
-              <CardTitle className="text-sm">Accessibility</CardTitle>
+        <div className="portfolio-card p-6 rounded-xl">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Share2 className="w-5 h-5 text-primary" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className={`text-2xl font-bold ${accessibilityScore.color}`}>
-                  {accessibilityScore.score}%
-                </span>
-                <Badge variant="secondary">{accessibilityScore.label}</Badge>
-              </div>
-              <Progress value={accessibilityScore.score} className="h-2" />
-              <div className="text-xs text-muted-foreground">
-                Usability for all users
-              </div>
+            <h3 className="text-sm font-medium text-foreground">Social Media</h3>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-3xl font-bold metric-highlight">{socialMediaScore}%</span>
+              <Badge variant="secondary">
+                {socialMediaScore >= 80 ? "Excellent" : socialMediaScore >= 60 ? "Good" : "Needs Work"}
+              </Badge>
             </div>
-          </CardContent>
-        </Card>
+            <Progress value={socialMediaScore} className="h-2" />
+            <div className="text-xs text-muted-foreground">
+              How your site appears when shared
+            </div>
+          </div>
+        </div>
 
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader className="pb-3">
-            <div className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-orange-600" />
-              <CardTitle className="text-sm">Performance</CardTitle>
+        <div className="portfolio-card p-6 rounded-xl">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Users className="w-5 h-5 text-primary" />
             </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className={`text-2xl font-bold ${performanceScore.color}`}>
-                  {performanceScore.score}%
-                </span>
-                <Badge variant="secondary">{performanceScore.label}</Badge>
-              </div>
-              <Progress value={performanceScore.score} className="h-2" />
-              <div className="text-xs text-muted-foreground">
-                Speed and responsiveness
-              </div>
+            <h3 className="text-sm font-medium text-foreground">Accessibility</h3>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-3xl font-bold metric-highlight">{accessibilityScore.score}%</span>
+              <Badge variant="secondary">{accessibilityScore.label}</Badge>
             </div>
-          </CardContent>
-        </Card>
+            <Progress value={accessibilityScore.score} className="h-2" />
+            <div className="text-xs text-muted-foreground">
+              Usability for all users
+            </div>
+          </div>
+        </div>
+
+        <div className="portfolio-card p-6 rounded-xl">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <Zap className="w-5 h-5 text-primary" />
+            </div>
+            <h3 className="text-sm font-medium text-foreground">Performance</h3>
+          </div>
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-3xl font-bold metric-highlight">{performanceScore.score}%</span>
+              <Badge variant="secondary">{performanceScore.label}</Badge>
+            </div>
+            <Progress value={performanceScore.score} className="h-2" />
+            <div className="text-xs text-muted-foreground">
+              Speed and responsiveness
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Performance Breakdown */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Target className="w-5 h-5" />
-            Performance Breakdown
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Loads Fast (LCP)</span>
-                <Badge variant="outline">{data.lcpScore}%</Badge>
-              </div>
-              <Progress value={data.lcpScore} className="h-2" />
-              <p className="text-xs text-muted-foreground">
-                How quickly the main content loads
-              </p>
-            </div>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Feels Fast (TBT)</span>
-                <Badge variant="outline">{data.tbtScore}%</Badge>
-              </div>
-              <Progress value={data.tbtScore} className="h-2" />
-              <p className="text-xs text-muted-foreground">
-                How responsive the page feels to users
-              </p>
-            </div>
+      <div className="portfolio-card p-8 rounded-xl">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-3 bg-primary/10 rounded-xl">
+            <Target className="w-6 h-6 text-primary" />
           </div>
-        </CardContent>
-      </Card>
+          <h2 className="text-2xl font-bold text-foreground">Performance Breakdown</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-medium text-foreground">Loads Fast (LCP)</span>
+              <Badge variant="outline" className="text-lg px-3 py-1">{data.lcpScore}%</Badge>
+            </div>
+            <Progress value={data.lcpScore} className="h-3" />
+            <p className="text-sm text-muted-foreground">
+              How quickly the main content loads
+            </p>
+          </div>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-medium text-foreground">Feels Fast (TBT)</span>
+              <Badge variant="outline" className="text-lg px-3 py-1">{data.tbtScore}%</Badge>
+            </div>
+            <Progress value={data.tbtScore} className="h-3" />
+            <p className="text-sm text-muted-foreground">
+              How responsive the page feels to users
+            </p>
+          </div>
+        </div>
+      </div>
 
-      {/* Next Steps */}
-      <Card className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border-green-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-green-800 dark:text-green-200">
-            <TrendingUp className="w-5 h-5" />
-            Priority Actions
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {data.recommendations.slice(0, 3).map((rec, index) => (
-              <div key={index} className="flex items-start gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg">
-                <div className={`p-1 rounded-full ${
-                  rec.type === 'error' ? 'bg-red-100 dark:bg-red-900' : 
-                  rec.type === 'warning' ? 'bg-yellow-100 dark:bg-yellow-900' : 
-                  'bg-blue-100 dark:bg-blue-900'
-                }`}>
-                  {rec.type === 'error' ? <XCircle className="w-4 h-4 text-red-600" /> :
-                   rec.type === 'warning' ? <AlertCircle className="w-4 h-4 text-yellow-600" /> :
-                   <CheckCircle className="w-4 h-4 text-blue-600" />}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-medium text-sm">{rec.title}</h4>
-                  <p className="text-xs text-muted-foreground mt-1">{rec.description}</p>
-                </div>
-              </div>
-            ))}
+      {/* Priority Actions */}
+      <div className="metric-card p-8 rounded-xl border border-success/20">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-3 bg-success/10 rounded-xl">
+            <TrendingUp className="w-6 h-6 text-success" />
           </div>
-        </CardContent>
-      </Card>
+          <h2 className="text-2xl font-bold text-foreground">Priority Actions</h2>
+        </div>
+        <div className="space-y-4">
+          {data.recommendations.slice(0, 3).map((rec, index) => (
+            <div key={index} className="flex items-start gap-4 p-4 portfolio-card rounded-lg">
+              <div className={`p-2 rounded-full ${
+                rec.type === 'error' ? 'bg-error/10' : 
+                rec.type === 'warning' ? 'bg-warning/10' : 
+                'bg-info/10'
+              }`}>
+                {rec.type === 'error' ? <XCircle className="w-5 h-5 text-error" /> :
+                 rec.type === 'warning' ? <AlertCircle className="w-5 h-5 text-warning" /> :
+                 <CheckCircle className="w-5 h-5 text-info" />}
+              </div>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-semibold text-base text-foreground">{rec.title}</h4>
+                <p className="text-sm text-muted-foreground mt-1">{rec.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
