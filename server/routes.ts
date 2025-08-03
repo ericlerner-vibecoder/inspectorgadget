@@ -6,39 +6,77 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 
 async function fetchWebsiteHTML(url: string): Promise<string> {
-  try {
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.5',
-        'Accept-Encoding': 'gzip, deflate, br',
-        'DNT': '1',
-        'Connection': 'keep-alive',
-        'Upgrade-Insecure-Requests': '1'
-      },
-      redirect: 'follow'
-    });
+  const userAgents = [
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
+  ];
+  
+  for (let attempt = 0; attempt < userAgents.length; attempt++) {
+    const controller = new AbortController();
+    let timeoutId: NodeJS.Timeout | null = null;
     
-    if (!response.ok) {
+    try {
+      timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': userAgents[attempt],
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9,fr;q=0.8,de;q=0.7',
+          'Accept-Encoding': 'gzip, deflate, br',
+          'Cache-Control': 'no-cache',
+          'Pragma': 'no-cache',
+          'Sec-Fetch-Dest': 'document',
+          'Sec-Fetch-Mode': 'navigate',
+          'Sec-Fetch-Site': 'none',
+          'Sec-Fetch-User': '?1',
+          'Upgrade-Insecure-Requests': '1'
+        },
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      if (response.ok) {
+        return await response.text();
+      }
+      
+      // If we get 403/401/429, try next user agent
+      if ([403, 401, 429].includes(response.status) && attempt < userAgents.length - 1) {
+        continue;
+      }
+      
       throw new Error(`Failed to fetch website: ${response.status} ${response.statusText}`);
+      
+    } catch (error) {
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      // If it's the last attempt or not a blockable error, throw
+      if (attempt === userAgents.length - 1 || 
+          (error instanceof Error && !error.message.includes('403') && !error.message.includes('blocked'))) {
+        
+        if (error instanceof Error) {
+          if (error.name === 'AbortError') {
+            throw new Error('Website request timed out. The site may be slow or blocking automated requests.');
+          }
+          if (error.message.includes('ECONNREFUSED')) {
+            throw new Error('Connection refused. The website may be down or blocking requests.');
+          }
+          if (error.message.includes('ENOTFOUND')) {
+            throw new Error('Website not found. Please check the URL is correct.');
+          }
+          if (error.message.includes('403')) {
+            throw new Error('Access forbidden. This website blocks automated analysis tools for security. This is common with large e-commerce sites. Try testing with a smaller website or blog instead.');
+          }
+        }
+        throw new Error(`Error fetching website: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      }
     }
-    
-    return await response.text();
-  } catch (error) {
-    if (error instanceof Error) {
-      if (error.name === 'TimeoutError') {
-        throw new Error('Website request timed out. The site may be slow or blocking requests.');
-      }
-      if (error.message.includes('ECONNREFUSED')) {
-        throw new Error('Connection refused. The website may be down or blocking requests.');
-      }
-      if (error.message.includes('ENOTFOUND')) {
-        throw new Error('Website not found. Please check the URL is correct.');
-      }
-    }
-    throw new Error(`Error fetching website: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
+  
+  throw new Error('Unable to access website after multiple attempts. The site may be blocking automated requests.');
 }
 
 function detectTechnologies(html: string, url: string): SeoAnalysisResponse['technologies'] {

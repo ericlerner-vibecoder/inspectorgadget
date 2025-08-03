@@ -72,44 +72,7 @@ export default function SEOHelp() {
 
   return (
     <div className="space-y-6">
-      {/* Getting Started Card */}
-      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-blue-800 dark:text-blue-200">
-            <BookOpen className="w-5 h-5" />
-            Getting Started with SEO
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm text-blue-700 dark:text-blue-300">
-            Welcome to SEO analysis! This tool helps you understand how well your website is optimized for search engines. 
-            Here's what you need to know:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <h4 className="font-medium text-sm">What we analyze:</h4>
-              <ul className="text-xs space-y-1 text-blue-600 dark:text-blue-400">
-                <li>• Title tags and descriptions</li>
-                <li>• Social media optimization</li>
-                <li>• Page accessibility</li>
-                <li>• Loading speed</li>
-                <li>• Technology stack</li>
-              </ul>
-            </div>
-            <div className="space-y-2">
-              <h4 className="font-medium text-sm">How to use this tool:</h4>
-              <ul className="text-xs space-y-1 text-blue-600 dark:text-blue-400">
-                <li>• Enter any website URL</li>
-                <li>• Review the dashboard for quick insights</li>
-                <li>• Check detailed analysis for specifics</li>
-                <li>• Follow the recommended actions</li>
-              </ul>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Scoring Guide */}
+      {/* Scoring Guide - Moved to top */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -128,6 +91,43 @@ export default function SEOHelp() {
                 </div>
               </div>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Getting Started Card - Moved below scoring */}
+      <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950 dark:to-indigo-950 border-blue-200">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-blue-800 dark:text-blue-200">
+            <BookOpen className="w-5 h-5" />
+            Getting Started with Website Inspector
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-blue-700 dark:text-blue-300">
+            Welcome to website inspection! This tool helps you understand how well your website is optimized for search engines, performance, and accessibility. 
+            Here's what you need to know:
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <h4 className="font-medium text-sm">What we analyze:</h4>
+              <ul className="text-xs space-y-1 text-blue-600 dark:text-blue-400">
+                <li>• Title tags and descriptions</li>
+                <li>• Social media optimization</li>
+                <li>• Page accessibility</li>
+                <li>• Loading speed & web vitals</li>
+                <li>• Technology stack</li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h4 className="font-medium text-sm">How to use this tool:</h4>
+              <ul className="text-xs space-y-1 text-blue-600 dark:text-blue-400">
+                <li>• Enter any website URL</li>
+                <li>• Review the dashboard for quick insights</li>
+                <li>• Check detailed analysis for specifics</li>
+                <li>• Follow the recommended actions</li>
+              </ul>
+            </div>
           </div>
         </CardContent>
       </Card>
