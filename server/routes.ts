@@ -6,6 +6,17 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 
 async function fetchWebsiteHTML(url: string): Promise<string> {
+  // Fast-fail for known blocking domains
+  const blockedDomains = [
+    'louisvuitton.com', 'chanel.com', 'hermes.com', 'gucci.com', 'prada.com',
+    'dior.com', 'cartier.com', 'tiffany.com', 'rolex.com', 'patek.com'
+  ];
+  
+  const domain = new URL(url).hostname.replace('www.', '');
+  if (blockedDomains.some(blocked => domain.includes(blocked))) {
+    throw new Error('This luxury brand website blocks automated analysis tools for brand protection. Please try a different website.');
+  }
+  
   // Detect platform type for specialized handling
   const isShopify = await detectShopifyPlatform(url);
   const isDemandware = await detectDemandwarePlatform(url);
@@ -28,7 +39,7 @@ async function fetchWebsiteHTML(url: string): Promise<string> {
     let timeoutId: NodeJS.Timeout | null = null;
     
     try {
-      timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+      timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
       
       const response = await fetch(url, {
         headers: {
@@ -96,11 +107,17 @@ async function detectShopifyPlatform(url: string): Promise<boolean> {
     // Check for common Shopify indicators
     if (url.includes('.myshopify.com')) return true;
     
-    // Quick HEAD request to check for Shopify headers
+    // Quick HEAD request to check for Shopify headers with timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000); // Short timeout for detection
+    
     const response = await fetch(url, { 
       method: 'HEAD',
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      signal: controller.signal
     });
+    
+    clearTimeout(timeoutId);
     
     const server = response.headers.get('server');
     const poweredBy = response.headers.get('x-powered-by');
@@ -116,11 +133,17 @@ async function detectDemandwarePlatform(url: string): Promise<boolean> {
     // Check for common Demandware/SFCC patterns
     if (url.includes('.demandware.net') || url.includes('-on.demandware.net')) return true;
     
-    // Quick HEAD request to check for SFCC headers
+    // Quick HEAD request to check for SFCC headers with timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000); // Short timeout for detection
+    
     const response = await fetch(url, { 
       method: 'HEAD',
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      signal: controller.signal
     });
+    
+    clearTimeout(timeoutId);
     
     const server = response.headers.get('server');
     const xFrame = response.headers.get('x-frame-options');
@@ -146,7 +169,7 @@ async function fetchShopifyWebsite(url: string): Promise<string> {
     let timeoutId: NodeJS.Timeout | null = null;
     
     try {
-      timeoutId = setTimeout(() => controller.abort(), 15000); // Longer timeout for Shopify
+      timeoutId = setTimeout(() => controller.abort(), 12000); // 12 second timeout for Shopify
       
       const response = await fetch(url, {
         headers: {
@@ -218,7 +241,7 @@ async function fetchDemandwareWebsite(url: string): Promise<string> {
     let timeoutId: NodeJS.Timeout | null = null;
     
     try {
-      timeoutId = setTimeout(() => controller.abort(), 20000); // Even longer timeout for SFCC
+      timeoutId = setTimeout(() => controller.abort(), 15000); // 15 second timeout for SFCC
       
       const response = await fetch(url, {
         headers: {
