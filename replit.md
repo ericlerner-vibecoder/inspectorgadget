@@ -1,8 +1,8 @@
-# SEO Analyzer - Full Stack Web Application
+# Website Inspector Gadget - Full Stack Web Application
 
 ## Overview
 
-This is a full-stack web application built for SEO analysis of websites. The application allows users to input a website URL and receive comprehensive SEO insights including meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, technology detection, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app features a modern, beginner-friendly interface with visual dashboards, comprehensive help sections, and tabbed navigation for easy access to different types of analysis.
+This is a full-stack web application built as a comprehensive website inspection tool. The application allows users to input a website URL and receive detailed website analysis including SEO insights, meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, technology detection, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app features Eric Lerner's portfolio-inspired branding with a dark theme, professional aesthetic, and bold typography for metric displays.
 
 ## User Preferences
 
@@ -42,13 +42,13 @@ Preferred communication style: Simple, everyday language.
    - `SEOHelp`: Comprehensive help section with FAQ, scoring guide, and SEO tips
    - Modern tabbed interface for easy navigation between different analysis views
 
-2. **SEO Analysis Components**:
-   - `SeoOverview`: Displays overall SEO scores, accessibility, and performance metrics with mobile-responsive design
+2. **Website Analysis Components**:
+   - `SeoOverview`: Displays overall website scores, accessibility, and performance metrics with mobile-responsive design
    - `MetaTagsAnalysis`: Shows status of title, description, keywords, robots with accessibility improvements
    - `OpenGraphAnalysis`: Analyzes Open Graph meta tags
    - `TwitterCardsAnalysis`: Checks Twitter Card implementation
    - `TechnologyStack`: Displays detected technologies with confidence levels and categorization
-   - `RecommendationsSection`: Provides actionable SEO recommendations
+   - `RecommendationsSection`: Provides actionable website optimization recommendations
 
 3. **Preview Components**:
    - `GooglePreview`: Shows how the page appears in Google search results
@@ -63,8 +63,8 @@ Preferred communication style: Simple, everyday language.
    - Complete shadcn/ui component library with accessibility enhancements
 
 ### Backend Components
-1. **API Routes**: RESTful endpoints for SEO analysis
-2. **SEO Analyzer**: Core logic for extracting and analyzing meta tags
+1. **API Routes**: RESTful endpoints for website inspection and analysis
+2. **Website Inspector**: Core logic for extracting and analyzing website data including meta tags, performance, and technology stack
 3. **Data Models**: Zod schemas for type safety and validation
 4. **Storage Layer**: DatabaseStorage class with PostgreSQL persistence
 5. **Database Layer**: Drizzle ORM with Neon PostgreSQL database
@@ -74,12 +74,12 @@ Preferred communication style: Simple, everyday language.
 1. **User Input**: User enters website URL through the frontend form
 2. **API Request**: Frontend sends POST request to `/api/analyze-seo`
 3. **Website Fetching**: Backend fetches the target website's HTML
-4. **HTML Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards, accessibility features, and performance indicators
-5. **SEO Scoring**: System calculates SEO scores, accessibility metrics, and performance scores (LCP, TBT)
-6. **Recommendation Generation**: System generates actionable recommendations for SEO, accessibility, and performance
-7. **Data Storage**: Analysis results stored in PostgreSQL database with full persistence
-8. **Response**: Structured analysis data returned to frontend
-9. **UI Rendering**: Frontend displays analysis results, previews, and recommendations in mobile-responsive layout
+4. **Website Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards, accessibility features, performance indicators, and technology stack
+5. **Scoring System**: Calculates website scores including SEO, accessibility, and performance metrics (LCP, TBT)
+6. **Recommendation Generation**: System generates actionable recommendations for website optimization, accessibility, and performance
+7. **Data Storage**: Inspection results stored in PostgreSQL database with full persistence
+8. **Response**: Structured inspection data returned to frontend
+9. **UI Rendering**: Frontend displays inspection results, previews, and recommendations in Eric Lerner's portfolio-inspired design
 
 ## External Dependencies
 

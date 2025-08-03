@@ -45,12 +45,12 @@ export default function SeoAnalyzer() {
       setAnalysisData(data);
       toast({
         title: "Analysis Complete",
-        description: `SEO analysis completed for ${url}`,
+        description: `Website inspection completed for ${url}`,
       });
     } catch (error) {
       toast({
         title: "Analysis Failed",
-        description: error instanceof Error ? error.message : "Failed to analyze website",
+        description: error instanceof Error ? error.message : "Failed to inspect website",
         variant: "destructive",
       });
     } finally {
@@ -76,7 +76,7 @@ export default function SeoAnalyzer() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `seo-analysis-${new URL(analysisData.url).hostname}.json`;
+    a.download = `website-inspection-${new URL(analysisData.url).hostname}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -97,10 +97,10 @@ export default function SeoAnalyzer() {
               </div>
               <div className="ml-4 min-w-0">
                 <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-                  SEO Analyzer
+                  Website Inspector Gadget
                 </h1>
                 <p className="text-sm sm:text-base text-muted-foreground mt-1">
-                  Professional SEO Analysis & Optimization
+                  Comprehensive Website Analysis & Optimization
                 </p>
               </div>
             </div>
@@ -135,8 +135,8 @@ export default function SeoAnalyzer() {
                 <span className="metric-highlight">Website Performance</span>
               </h2>
               <p className="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Comprehensive SEO analysis, performance insights, and social media optimization. 
-                Get actionable recommendations to boost your search visibility.
+                Complete website inspection with SEO analysis, performance insights, and social media optimization. 
+                Get detailed technical analysis and actionable recommendations to improve your site.
               </p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                 <div className="portfolio-card p-4 rounded-lg">

@@ -101,7 +101,7 @@ export default function SEODashboard({ data }: SEODashboardProps) {
                 <BarChart3 className="w-8 h-8 text-primary" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-foreground tracking-tight">SEO Analysis Results</h1>
+                <h1 className="text-3xl font-bold text-foreground tracking-tight">Website Inspection Results</h1>
                 <p className="text-muted-foreground mt-1">{data.url}</p>
               </div>
             </div>
