@@ -87,13 +87,13 @@ export default function SeoAnalyzer() {
   return (
     <div className="min-h-screen">
       {/* Header - Eric Lerner Style */}
-      <header className="portfolio-card border-b-0 rounded-none">
+      <header className="portfolio-card border-b-0 rounded-none" role="banner">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center min-w-0 flex-1">
               <div className="flex-shrink-0">
-                <div className="p-3 bg-primary/10 rounded-xl border border-primary/20">
-                  <Search className="text-primary text-xl" />
+                <div className="p-3 bg-primary/10 rounded-xl border border-primary/20" role="img" aria-label="Inspector Gadget search icon">
+                  <Search className="text-primary text-xl" aria-hidden="true" />
                 </div>
               </div>
               <div className="ml-4 min-w-0">
@@ -106,8 +106,13 @@ export default function SeoAnalyzer() {
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-muted-foreground hover:text-foreground">
-                <HelpCircle className="h-5 w-5" />
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="hidden sm:inline-flex text-muted-foreground hover:text-foreground"
+                aria-label="Help and documentation"
+              >
+                <HelpCircle className="h-5 w-5" aria-hidden="true" />
               </Button>
               <Button 
                 onClick={handleExport} 
@@ -115,8 +120,9 @@ export default function SeoAnalyzer() {
                 size="sm" 
                 className="text-xs sm:text-sm"
                 variant="outline"
+                aria-label={analysisData ? "Export analysis report as JSON" : "Export report (analysis required)"}
               >
-                <Download className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                <Download className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" aria-hidden="true" />
                 <span className="hidden sm:inline">Export Report</span>
                 <span className="sm:hidden">Export</span>
               </Button>
@@ -125,7 +131,7 @@ export default function SeoAnalyzer() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" role="main">
         {/* Welcome Banner - Eric Lerner Style */}
         {!analysisData && !isAnalyzing && (
           <div className="text-center mb-8">
@@ -139,21 +145,21 @@ export default function SeoAnalyzer() {
                 Complete website inspection with SEO analysis, performance insights, and social media optimization. 
                 Get detailed technical analysis and actionable recommendations to improve your site.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                <div className="portfolio-card p-4 rounded-lg">
-                  <div className="w-3 h-3 bg-primary rounded-full mx-auto mb-2"></div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm" role="list" aria-label="Key features">
+                <div className="portfolio-card p-4 rounded-lg" role="listitem">
+                  <div className="w-3 h-3 bg-primary rounded-full mx-auto mb-2" role="img" aria-label="Meta tags feature indicator"></div>
                   <span className="text-foreground font-medium">Meta Tags Analysis</span>
                 </div>
-                <div className="portfolio-card p-4 rounded-lg">
-                  <div className="w-3 h-3 bg-success rounded-full mx-auto mb-2"></div>
+                <div className="portfolio-card p-4 rounded-lg" role="listitem">
+                  <div className="w-3 h-3 bg-success rounded-full mx-auto mb-2" role="img" aria-label="Social media feature indicator"></div>
                   <span className="text-foreground font-medium">Social Media Preview</span>
                 </div>
-                <div className="portfolio-card p-4 rounded-lg">
-                  <div className="w-3 h-3 bg-warning rounded-full mx-auto mb-2"></div>
+                <div className="portfolio-card p-4 rounded-lg" role="listitem">
+                  <div className="w-3 h-3 bg-warning rounded-full mx-auto mb-2" role="img" aria-label="Performance feature indicator"></div>
                   <span className="text-foreground font-medium">Performance Metrics</span>
                 </div>
-                <div className="portfolio-card p-4 rounded-lg">
-                  <div className="w-3 h-3 bg-tech rounded-full mx-auto mb-2"></div>
+                <div className="portfolio-card p-4 rounded-lg" role="listitem">
+                  <div className="w-3 h-3 bg-tech rounded-full mx-auto mb-2" role="img" aria-label="Technology detection feature indicator"></div>
                   <span className="text-foreground font-medium">Technology Detection</span>
                 </div>
               </div>
@@ -167,15 +173,15 @@ export default function SeoAnalyzer() {
         
         {analysisData && !isAnalyzing && (
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-5 mb-6">
-              <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-              <TabsTrigger value="analysis">Analysis</TabsTrigger>
-              <TabsTrigger value="previews">Previews</TabsTrigger>
-              <TabsTrigger value="recommendations">Actions</TabsTrigger>
-              <TabsTrigger value="help">Help</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-5 mb-6" role="tablist" aria-label="Analysis sections">
+              <TabsTrigger value="dashboard" role="tab" aria-controls="dashboard-panel">Dashboard</TabsTrigger>
+              <TabsTrigger value="analysis" role="tab" aria-controls="analysis-panel">Analysis</TabsTrigger>
+              <TabsTrigger value="previews" role="tab" aria-controls="previews-panel">Previews</TabsTrigger>
+              <TabsTrigger value="recommendations" role="tab" aria-controls="actions-panel">Actions</TabsTrigger>
+              <TabsTrigger value="help" role="tab" aria-controls="help-panel">Help</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="dashboard">
+            <TabsContent value="dashboard" role="tabpanel" id="dashboard-panel" aria-labelledby="dashboard-tab">
               <SEODashboard 
                 data={analysisData} 
                 onNavigateToRecommendations={() => setActiveTab("recommendations")}
@@ -184,7 +190,7 @@ export default function SeoAnalyzer() {
               />
             </TabsContent>
             
-            <TabsContent value="analysis">
+            <TabsContent value="analysis" role="tabpanel" id="analysis-panel" aria-labelledby="analysis-tab">
               <div className="space-y-4 sm:space-y-6">
                 <SeoOverview data={analysisData} />
                 <MetaTagsAnalysis data={analysisData} />
@@ -194,7 +200,7 @@ export default function SeoAnalyzer() {
               </div>
             </TabsContent>
             
-            <TabsContent value="previews">
+            <TabsContent value="previews" role="tabpanel" id="previews-panel" aria-labelledby="previews-tab">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
                 <GooglePreview data={analysisData} />
                 <FacebookPreview data={analysisData} />
@@ -203,11 +209,11 @@ export default function SeoAnalyzer() {
               </div>
             </TabsContent>
             
-            <TabsContent value="recommendations">
+            <TabsContent value="recommendations" role="tabpanel" id="actions-panel" aria-labelledby="actions-tab">
               <RecommendationsSection data={analysisData} />
             </TabsContent>
             
-            <TabsContent value="help">
+            <TabsContent value="help" role="tabpanel" id="help-panel" aria-labelledby="help-tab">
               <SEOHelp />
             </TabsContent>
           </Tabs>
@@ -221,7 +227,7 @@ export default function SeoAnalyzer() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-gray-800 border-t mt-16">
+      <footer className="bg-white dark:bg-gray-800 border-t mt-16" role="contentinfo">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center md:text-left">
@@ -229,7 +235,7 @@ export default function SeoAnalyzer() {
                 <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
                   <Search className="text-blue-600 text-xl" />
                 </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">SEO Analyzer</h3>
+                <h3 className="font-semibold text-gray-900 dark:text-white">Inspector Gadget</h3>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">
                 Helping websites improve their search engine visibility and user experience.
@@ -256,7 +262,7 @@ export default function SeoAnalyzer() {
           </div>
           <div className="border-t border-gray-200 dark:border-gray-700 mt-8 pt-8 text-center">
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              © 2024 SEO Analyzer. Built for better web experiences.
+              © 2025 Inspector Gadget. Built for better web experiences.
             </p>
           </div>
         </div>

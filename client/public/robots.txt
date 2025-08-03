@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Sitemap: https://website-inspector-gadget.replit.app/sitemap.xml
+
+# Allow all crawlers access to CSS and JS files
+User-agent: *
+Allow: /*.css$
+Allow: /*.js$

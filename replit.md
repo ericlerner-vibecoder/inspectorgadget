@@ -4,6 +4,29 @@
 
 This is a full-stack web application built as a comprehensive website inspection tool. The application allows users to input a website URL and receive detailed website analysis including SEO insights, meta tags analysis, Open Graph data, Twitter Cards, accessibility metrics, performance scores, technology detection, and visual previews of how the website appears on different platforms (Google, Facebook, Twitter, LinkedIn). The app features Eric Lerner's portfolio-inspired branding with a dark theme, professional aesthetic, and bold typography for metric displays.
 
+## Recent Updates (January 2025)
+
+✓ **Updated branding**: Changed all references from "SEO Analyzer" to "Inspector Gadget"
+✓ **Updated copyright**: Changed footer copyright year to 2025
+✓ **SEO Optimization**: Enhanced the site itself for maximum search engine visibility:
+  - Complete meta tags (title, description, keywords, author, robots)
+  - Open Graph tags for social media sharing
+  - Twitter Card meta tags
+  - LinkedIn-optimized meta tags
+  - Structured data (Schema.org JSON-LD)
+  - Canonical URLs and favicon
+  - Created robots.txt and sitemap.xml
+✓ **Accessibility Enhancement**: Added comprehensive accessibility features:
+  - ARIA labels and roles throughout the interface
+  - Screen reader support with semantic HTML
+  - Skip-to-content link for keyboard navigation
+  - Focus indicators and reduced motion support
+  - High contrast mode compatibility
+✓ **Performance Optimizations**: 
+  - Font preconnection for faster loading
+  - Optimized viewport settings
+  - Proper semantic HTML structure
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
