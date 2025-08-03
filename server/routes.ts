@@ -6,6 +6,17 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 
 async function fetchWebsiteHTML(url: string): Promise<string> {
+  // Detect platform type for specialized handling
+  const isShopify = await detectShopifyPlatform(url);
+  const isDemandware = await detectDemandwarePlatform(url);
+  
+  if (isShopify) {
+    return await fetchShopifyWebsite(url);
+  } else if (isDemandware) {
+    return await fetchDemandwareWebsite(url);
+  }
+  
+  // Standard user agents for general websites
   const userAgents = [
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -79,6 +90,193 @@ async function fetchWebsiteHTML(url: string): Promise<string> {
   throw new Error('Unable to access website after multiple attempts. The site may be blocking automated requests.');
 }
 
+// Platform detection functions
+async function detectShopifyPlatform(url: string): Promise<boolean> {
+  try {
+    // Check for common Shopify indicators
+    if (url.includes('.myshopify.com')) return true;
+    
+    // Quick HEAD request to check for Shopify headers
+    const response = await fetch(url, { 
+      method: 'HEAD',
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+    });
+    
+    const server = response.headers.get('server');
+    const poweredBy = response.headers.get('x-powered-by');
+    
+    return !!(server?.includes('Shopify') || poweredBy?.includes('Shopify'));
+  } catch {
+    return false;
+  }
+}
+
+async function detectDemandwarePlatform(url: string): Promise<boolean> {
+  try {
+    // Check for common Demandware/SFCC patterns
+    if (url.includes('.demandware.net') || url.includes('-on.demandware.net')) return true;
+    
+    // Quick HEAD request to check for SFCC headers
+    const response = await fetch(url, { 
+      method: 'HEAD',
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' }
+    });
+    
+    const server = response.headers.get('server');
+    const xFrame = response.headers.get('x-frame-options');
+    
+    return !!(server?.includes('Demandware') || 
+             response.headers.get('x-dw-request-base-id') ||
+             response.headers.get('x-salesforce-commerce-cloud'));
+  } catch {
+    return false;
+  }
+}
+
+// Specialized Shopify fetching
+async function fetchShopifyWebsite(url: string): Promise<string> {
+  const shopifyUserAgents = [
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
+  ];
+  
+  for (let attempt = 0; attempt < shopifyUserAgents.length; attempt++) {
+    const controller = new AbortController();
+    let timeoutId: NodeJS.Timeout | null = null;
+    
+    try {
+      timeoutId = setTimeout(() => controller.abort(), 15000); // Longer timeout for Shopify
+      
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': shopifyUserAgents[attempt],
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+          'Accept-Encoding': 'gzip, deflate, br',
+          'Cache-Control': 'max-age=0',
+          'Sec-Fetch-Dest': 'document',
+          'Sec-Fetch-Mode': 'navigate',
+          'Sec-Fetch-Site': 'none',
+          'Sec-Fetch-User': '?1',
+          'Upgrade-Insecure-Requests': '1',
+          // Shopify-specific headers
+          'Sec-Ch-Ua': '"Chromium";v="122", "Not(A:Brand";v="24", "Google Chrome";v="122"',
+          'Sec-Ch-Ua-Mobile': '?0',
+          'Sec-Ch-Ua-Platform': '"Windows"'
+        },
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      if (response.ok) {
+        return await response.text();
+      }
+      
+      // Retry with different user agent on common blocking codes
+      if ([403, 429, 503].includes(response.status) && attempt < shopifyUserAgents.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 1000 + attempt * 500)); // Progressive delay
+        continue;
+      }
+      
+      throw new Error(`Shopify site returned: ${response.status} ${response.statusText}`);
+      
+    } catch (error) {
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      if (attempt === shopifyUserAgents.length - 1) {
+        if (error instanceof Error) {
+          if (error.name === 'AbortError') {
+            throw new Error('Shopify site request timed out. The site may have strong protection enabled.');
+          }
+          throw new Error(`Unable to access Shopify site: ${error.message}`);
+        }
+      }
+      
+      // Wait before retrying
+      if (attempt < shopifyUserAgents.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 1000 + attempt * 500));
+      }
+    }
+  }
+  
+  throw new Error('Unable to access Shopify site after multiple attempts.');
+}
+
+// Specialized Demandware/SFCC fetching
+async function fetchDemandwareWebsite(url: string): Promise<string> {
+  const demandwareUserAgents = [
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+  ];
+  
+  for (let attempt = 0; attempt < demandwareUserAgents.length; attempt++) {
+    const controller = new AbortController();
+    let timeoutId: NodeJS.Timeout | null = null;
+    
+    try {
+      timeoutId = setTimeout(() => controller.abort(), 20000); // Even longer timeout for SFCC
+      
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': demandwareUserAgents[attempt],
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+          'Accept-Encoding': 'gzip, deflate, br',
+          'Cache-Control': 'no-cache',
+          'Connection': 'keep-alive',
+          'Sec-Fetch-Dest': 'document',
+          'Sec-Fetch-Mode': 'navigate',
+          'Sec-Fetch-Site': 'none',
+          'Sec-Fetch-User': '?1',
+          'Upgrade-Insecure-Requests': '1',
+          // SFCC-specific headers
+          'X-Requested-With': 'XMLHttpRequest',
+          'Pragma': 'no-cache'
+        },
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      if (response.ok) {
+        return await response.text();
+      }
+      
+      // Handle SFCC-specific response codes
+      if ([403, 429, 503, 502].includes(response.status) && attempt < demandwareUserAgents.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 2000 + attempt * 1000)); // Longer delays for SFCC
+        continue;
+      }
+      
+      throw new Error(`Demandware site returned: ${response.status} ${response.statusText}`);
+      
+    } catch (error) {
+      if (timeoutId) clearTimeout(timeoutId);
+      
+      if (attempt === demandwareUserAgents.length - 1) {
+        if (error instanceof Error) {
+          if (error.name === 'AbortError') {
+            throw new Error('Demandware site request timed out. SFCC sites often have complex loading requirements.');
+          }
+          throw new Error(`Unable to access Demandware/SFCC site: ${error.message}`);
+        }
+      }
+      
+      // Wait before retrying
+      if (attempt < demandwareUserAgents.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 2000 + attempt * 1000));
+      }
+    }
+  }
+  
+  throw new Error('Unable to access Demandware/SFCC site after multiple attempts.');
+}
+
 function detectTechnologies(html: string, url: string): SeoAnalysisResponse['technologies'] {
   const $ = cheerio.load(html);
   const technologies: SeoAnalysisResponse['technologies'] = [];
@@ -113,11 +311,31 @@ function detectTechnologies(html: string, url: string): SeoAnalysisResponse['tec
     technologies.push({ name: 'Next.js', category: 'Frontend Framework', confidence: 'high' });
   }
   
-  // Shopify detection
+  // Enhanced Shopify detection
   if (htmlContent.includes('shopify') || htmlContent.includes('cdn.shopify.com') ||
       scriptSrcs.some(src => src?.includes('shopify')) || 
-      $('meta[name="shopify-checkout-api-token"]').length > 0) {
+      $('meta[name="shopify-checkout-api-token"]').length > 0 ||
+      htmlContent.includes('shopify-features-') ||
+      htmlContent.includes('shopifycdn.com') ||
+      $('script[src*="shopify"]').length > 0 ||
+      url.includes('.myshopify.com') ||
+      htmlContent.includes('shopify-section') ||
+      htmlContent.includes('shopify-block')) {
     technologies.push({ name: 'Shopify', category: 'E-commerce Platform', confidence: 'high' });
+  }
+  
+  // Demandware/Salesforce Commerce Cloud detection
+  if (htmlContent.includes('demandware') || htmlContent.includes('dw.api') ||
+      url.includes('.demandware.net') || url.includes('-on.demandware.net') ||
+      scriptSrcs.some(src => src?.includes('demandware')) ||
+      htmlContent.includes('salesforce commerce cloud') ||
+      htmlContent.includes('sfcc') ||
+      $('meta[name="DemandwareURL"]').length > 0 ||
+      htmlContent.includes('dw-') ||
+      htmlContent.includes('dw_') ||
+      scriptContents.includes('dwanonymous_') ||
+      scriptContents.includes('dw.util')) {
+    technologies.push({ name: 'Salesforce Commerce Cloud (Demandware)', category: 'E-commerce Platform', confidence: 'high' });
   }
   
   // WordPress detection

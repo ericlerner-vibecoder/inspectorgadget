@@ -65,16 +65,18 @@ Preferred communication style: Simple, everyday language.
 ### Backend Components
 1. **API Routes**: RESTful endpoints for website inspection and analysis
 2. **Website Inspector**: Core logic for extracting and analyzing website data including meta tags, performance, and technology stack
-3. **Data Models**: Zod schemas for type safety and validation
-4. **Storage Layer**: DatabaseStorage class with PostgreSQL persistence
-5. **Database Layer**: Drizzle ORM with Neon PostgreSQL database
+3. **Platform-Specific Fetching**: Specialized fetchers for Shopify and Demandware/Salesforce Commerce Cloud sites with custom headers, timeouts, and retry logic
+4. **Data Models**: Zod schemas for type safety and validation
+5. **Storage Layer**: DatabaseStorage class with PostgreSQL persistence
+6. **Database Layer**: Drizzle ORM with Neon PostgreSQL database
 
 ## Data Flow
 
 1. **User Input**: User enters website URL through the frontend form
 2. **API Request**: Frontend sends POST request to `/api/analyze-seo`
-3. **Website Fetching**: Backend fetches the target website's HTML
-4. **Website Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards, accessibility features, performance indicators, and technology stack
+3. **Platform Detection**: System detects if the target URL is a Shopify or Demandware/SFCC site for specialized handling
+4. **Website Fetching**: Backend fetches the target website's HTML using platform-specific strategies with custom headers, timeouts, and retry mechanisms
+5. **Website Analysis**: Cheerio parses HTML and extracts meta tags, Open Graph data, Twitter Cards, accessibility features, performance indicators, and technology stack
 5. **Scoring System**: Calculates website scores including SEO, accessibility, and performance metrics (LCP, TBT)
 6. **Recommendation Generation**: System generates actionable recommendations for website optimization, accessibility, and performance
 7. **Data Storage**: Inspection results stored in PostgreSQL database with full persistence
