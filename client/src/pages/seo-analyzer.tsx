@@ -23,6 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 export default function SeoAnalyzer() {
   const [analysisData, setAnalysisData] = useState<SeoAnalysisResponse | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [activeTab, setActiveTab] = useState("dashboard");
   const { toast } = useToast();
 
   const handleAnalyze = async (url: string) => {
@@ -165,7 +166,7 @@ export default function SeoAnalyzer() {
         {isAnalyzing && <LoadingState />}
         
         {analysisData && !isAnalyzing && (
-          <Tabs defaultValue="dashboard" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-5 mb-6">
               <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
               <TabsTrigger value="analysis">Analysis</TabsTrigger>
@@ -175,7 +176,12 @@ export default function SeoAnalyzer() {
             </TabsList>
             
             <TabsContent value="dashboard">
-              <SEODashboard data={analysisData} />
+              <SEODashboard 
+                data={analysisData} 
+                onNavigateToRecommendations={() => setActiveTab("recommendations")}
+                onNavigateToAnalysis={() => setActiveTab("analysis")}
+                onNavigateToTechnologies={() => setActiveTab("analysis")}
+              />
             </TabsContent>
             
             <TabsContent value="analysis">

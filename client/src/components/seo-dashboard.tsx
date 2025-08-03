@@ -29,9 +29,17 @@ interface SeoScore {
 
 interface SEODashboardProps {
   data: SeoAnalysisResponse;
+  onNavigateToRecommendations?: () => void;
+  onNavigateToAnalysis?: () => void;
+  onNavigateToTechnologies?: () => void;
 }
 
-export default function SEODashboard({ data }: SEODashboardProps) {
+export default function SEODashboard({ 
+  data, 
+  onNavigateToRecommendations, 
+  onNavigateToAnalysis, 
+  onNavigateToTechnologies 
+}: SEODashboardProps) {
   const getScoreDetails = (score: number): SeoScore => {
     if (score >= 80) return {
       score,
@@ -133,27 +141,42 @@ export default function SEODashboard({ data }: SEODashboardProps) {
 
       {/* Key Metrics - Eric Lerner Style */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div className="metric-card p-6 rounded-xl text-center">
+        <button 
+          onClick={onNavigateToRecommendations}
+          className="metric-card p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer"
+        >
           <div className="text-5xl font-bold text-error mb-2">{criticalIssues}</div>
           <div className="text-sm text-muted-foreground font-medium">Critical Issues</div>
-        </div>
-        <div className="metric-card p-6 rounded-xl text-center">
+        </button>
+        <button 
+          onClick={onNavigateToRecommendations}
+          className="metric-card p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer"
+        >
           <div className="text-5xl font-bold text-warning mb-2">{warnings}</div>
           <div className="text-sm text-muted-foreground font-medium">Warnings</div>
-        </div>
-        <div className="metric-card p-6 rounded-xl text-center">
+        </button>
+        <button 
+          onClick={onNavigateToRecommendations}
+          className="metric-card p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer"
+        >
           <div className="text-5xl font-bold text-info mb-2">{suggestions}</div>
           <div className="text-sm text-muted-foreground font-medium">Suggestions</div>
-        </div>
-        <div className="metric-card p-6 rounded-xl text-center">
+        </button>
+        <button 
+          onClick={onNavigateToTechnologies}
+          className="metric-card p-6 rounded-xl text-center hover:scale-105 transition-transform cursor-pointer"
+        >
           <div className="text-5xl font-bold text-tech mb-2">{data.technologies?.length || 0}</div>
           <div className="text-sm text-muted-foreground font-medium">Technologies</div>
-        </div>
+        </button>
       </div>
 
       {/* Category Performance */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="portfolio-card p-6 rounded-xl">
+        <button 
+          onClick={onNavigateToAnalysis}
+          className="portfolio-card p-6 rounded-xl hover:scale-105 transition-transform cursor-pointer text-left"
+        >
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Eye className="w-5 h-5 text-primary" />
@@ -172,9 +195,12 @@ export default function SEODashboard({ data }: SEODashboardProps) {
               Foundation for search visibility
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="portfolio-card p-6 rounded-xl">
+        <button 
+          onClick={onNavigateToAnalysis}
+          className="portfolio-card p-6 rounded-xl hover:scale-105 transition-transform cursor-pointer text-left"
+        >
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Share2 className="w-5 h-5 text-primary" />
@@ -193,9 +219,12 @@ export default function SEODashboard({ data }: SEODashboardProps) {
               How your site appears when shared
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="portfolio-card p-6 rounded-xl">
+        <button 
+          onClick={onNavigateToAnalysis}
+          className="portfolio-card p-6 rounded-xl hover:scale-105 transition-transform cursor-pointer text-left"
+        >
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Users className="w-5 h-5 text-primary" />
@@ -212,9 +241,12 @@ export default function SEODashboard({ data }: SEODashboardProps) {
               Usability for all users
             </div>
           </div>
-        </div>
+        </button>
 
-        <div className="portfolio-card p-6 rounded-xl">
+        <button 
+          onClick={onNavigateToAnalysis}
+          className="portfolio-card p-6 rounded-xl hover:scale-105 transition-transform cursor-pointer text-left"
+        >
           <div className="flex items-center gap-3 mb-4">
             <div className="p-2 bg-primary/10 rounded-lg">
               <Zap className="w-5 h-5 text-primary" />
@@ -231,7 +263,7 @@ export default function SEODashboard({ data }: SEODashboardProps) {
               Speed and responsiveness
             </div>
           </div>
-        </div>
+        </button>
       </div>
 
       {/* Performance Breakdown */}
