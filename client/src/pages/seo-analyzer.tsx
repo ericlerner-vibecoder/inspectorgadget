@@ -152,7 +152,7 @@ export default function SeoAnalyzer() {
                   <span className="text-foreground font-medium">Performance Metrics</span>
                 </div>
                 <div className="portfolio-card p-4 rounded-lg">
-                  <div className="w-3 h-3 bg-info rounded-full mx-auto mb-2"></div>
+                  <div className="w-3 h-3 bg-tech rounded-full mx-auto mb-2"></div>
                   <span className="text-foreground font-medium">Technology Detection</span>
                 </div>
               </div>

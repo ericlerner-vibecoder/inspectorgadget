@@ -89,6 +89,10 @@
     color: var(--tech);
   }
   
+  .bg-tech {
+    background-color: var(--tech);
+  }
+  
   .bg-success {
     background-color: var(--success);
   }
