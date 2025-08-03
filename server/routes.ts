@@ -9,8 +9,15 @@ async function fetchWebsiteHTML(url: string): Promise<string> {
   try {
     const response = await fetch(url, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-      }
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.5',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'DNT': '1',
+        'Connection': 'keep-alive',
+        'Upgrade-Insecure-Requests': '1'
+      },
+      redirect: 'follow'
     });
     
     if (!response.ok) {
@@ -19,6 +26,17 @@ async function fetchWebsiteHTML(url: string): Promise<string> {
     
     return await response.text();
   } catch (error) {
+    if (error instanceof Error) {
+      if (error.name === 'TimeoutError') {
+        throw new Error('Website request timed out. The site may be slow or blocking requests.');
+      }
+      if (error.message.includes('ECONNREFUSED')) {
+        throw new Error('Connection refused. The website may be down or blocking requests.');
+      }
+      if (error.message.includes('ENOTFOUND')) {
+        throw new Error('Website not found. Please check the URL is correct.');
+      }
+    }
     throw new Error(`Error fetching website: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }

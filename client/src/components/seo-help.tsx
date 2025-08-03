@@ -218,6 +218,166 @@ export default function SEOHelp() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Web Vitals Guide */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Zap className="w-5 h-5 text-warning" />
+            Web Vitals & Performance Guide
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            Web Vitals are essential metrics that measure real-world user experience. Google uses these to rank websites.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm flex items-center gap-2">
+                <Target className="w-4 h-4 text-warning" />
+                Core Web Vitals
+              </h4>
+              <div className="space-y-3">
+                <div className="border-l-4 border-warning pl-3">
+                  <h5 className="font-medium text-sm">Largest Contentful Paint (LCP)</h5>
+                  <p className="text-xs text-muted-foreground">Measures loading performance. Should be under 2.5 seconds.</p>
+                </div>
+                <div className="border-l-4 border-warning pl-3">
+                  <h5 className="font-medium text-sm">Total Blocking Time (TBT)</h5>
+                  <p className="text-xs text-muted-foreground">Measures interactivity. Should be under 300ms.</p>
+                </div>
+                <div className="border-l-4 border-warning pl-3">
+                  <h5 className="font-medium text-sm">Cumulative Layout Shift (CLS)</h5>
+                  <p className="text-xs text-muted-foreground">Measures visual stability. Should be under 0.1.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm flex items-center gap-2">
+                <Lightbulb className="w-4 h-4 text-warning" />
+                Performance Tips
+              </h4>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-warning mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Optimize images</h5>
+                    <p className="text-xs text-muted-foreground">Use WebP format, compress images, and add proper dimensions</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-warning mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Minimize JavaScript</h5>
+                    <p className="text-xs text-muted-foreground">Remove unused code and defer non-critical scripts</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-warning mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Use a CDN</h5>
+                    <p className="text-xs text-muted-foreground">Serve content from locations closer to your users</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-warning mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Enable caching</h5>
+                    <p className="text-xs text-muted-foreground">Set proper cache headers for static resources</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Accessibility Guide */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Users className="w-5 h-5 text-info" />
+            Accessibility Best Practices
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            Web accessibility ensures your site is usable by everyone, including people with disabilities. It's also important for SEO.
+          </p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-info" />
+                Essential Guidelines
+              </h4>
+              <div className="space-y-3">
+                <div className="border-l-4 border-info pl-3">
+                  <h5 className="font-medium text-sm">Alternative Text</h5>
+                  <p className="text-xs text-muted-foreground">Provide alt text for all images that convey information.</p>
+                </div>
+                <div className="border-l-4 border-info pl-3">
+                  <h5 className="font-medium text-sm">Keyboard Navigation</h5>
+                  <p className="text-xs text-muted-foreground">Ensure all interactive elements are keyboard accessible.</p>
+                </div>
+                <div className="border-l-4 border-info pl-3">
+                  <h5 className="font-medium text-sm">Color Contrast</h5>
+                  <p className="text-xs text-muted-foreground">Use sufficient color contrast (4.5:1 ratio minimum).</p>
+                </div>
+                <div className="border-l-4 border-info pl-3">
+                  <h5 className="font-medium text-sm">Semantic HTML</h5>
+                  <p className="text-xs text-muted-foreground">Use proper HTML elements (headings, lists, buttons).</p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm flex items-center gap-2">
+                <Target className="w-4 h-4 text-info" />
+                Quick Wins
+              </h4>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-info mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Add focus indicators</h5>
+                    <p className="text-xs text-muted-foreground">Make sure users can see which element has focus</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-info mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Label form inputs</h5>
+                    <p className="text-xs text-muted-foreground">Every form field should have a clear, descriptive label</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-info mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Use descriptive link text</h5>
+                    <p className="text-xs text-muted-foreground">Avoid "click here" - use meaningful text instead</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Star className="w-4 h-4 text-info mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h5 className="font-medium text-sm">Structure with headings</h5>
+                    <p className="text-xs text-muted-foreground">Use H1, H2, H3 etc. in logical order</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-4 p-3 bg-muted rounded-lg">
+            <p className="text-xs text-muted-foreground">
+              <strong>Pro tip:</strong> Use tools like axe-core, WAVE, or Lighthouse accessibility audit to test your site. Screen readers like NVDA or VoiceOver can help you experience your site as users with disabilities do.
+            </p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
