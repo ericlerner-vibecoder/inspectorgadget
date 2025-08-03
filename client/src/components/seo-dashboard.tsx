@@ -146,7 +146,7 @@ export default function SEODashboard({ data }: SEODashboardProps) {
           <div className="text-sm text-muted-foreground font-medium">Suggestions</div>
         </div>
         <div className="metric-card p-6 rounded-xl text-center">
-          <div className="text-5xl font-bold text-success mb-2">{data.technologies?.length || 0}</div>
+          <div className="text-5xl font-bold text-tech mb-2">{data.technologies?.length || 0}</div>
           <div className="text-sm text-muted-foreground font-medium">Technologies</div>
         </div>
       </div>

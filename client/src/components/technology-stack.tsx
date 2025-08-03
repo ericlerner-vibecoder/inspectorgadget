@@ -53,7 +53,7 @@ export default function TechnologyStack({ data }: TechnologyStackProps) {
       <Card className="w-full">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Code className="w-5 h-5" />
+            <Code className="w-5 h-5 text-tech" />
             Technology Stack
           </CardTitle>
           <CardDescription>
@@ -82,7 +82,7 @@ export default function TechnologyStack({ data }: TechnologyStackProps) {
     <Card className="w-full">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Code className="w-5 h-5" />
+          <Code className="w-5 h-5 text-tech" />
           Technology Stack
         </CardTitle>
         <CardDescription>

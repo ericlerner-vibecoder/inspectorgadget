@@ -27,6 +27,7 @@
   --warning: hsl(38, 92%, 50%);
   --error: hsl(0, 84.2%, 60.2%);
   --info: hsl(207, 90%, 54%);
+  --tech: hsl(0, 85%, 58%);
 }
 
 .dark {
@@ -54,6 +55,7 @@
   --warning: hsl(38, 92%, 50%);
   --error: hsl(0, 62.8%, 30.6%);
   --info: hsl(214, 100%, 65%);
+  --tech: hsl(0, 75%, 45%);
 }
 
 @layer base {
@@ -81,6 +83,10 @@
   
   .text-info {
     color: var(--info);
+  }
+  
+  .text-tech {
+    color: var(--tech);
   }
   
   .bg-success {
